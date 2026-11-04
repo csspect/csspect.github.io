@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%20fill%3D%22none%22%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%22108%22%20height%3D%22108%22%20rx%3D%2226%22%20fill%3D%22%23f6b26b%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2221%22%20width%3D%2278%22%20height%3D%2278%22%20rx%3D%2218%22%20fill%3D%22%23ffe599%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2234%22%20width%3D%2252%22%20height%3D%2252%22%20rx%3D%2212%22%20fill%3D%22%2393c47d%22/%3E%3Crect%20x%3D%2247%22%20y%3D%2247%22%20width%3D%2226%22%20height%3D%2226%22%20rx%3D%226%22%20fill%3D%22%234361ee%22/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSSpect — The Friendly Guide</title>
+<style>
+  :root{
+    --brand:#4361ee; --ink:#1f2430; --ink-soft:#5b6270; --ink-faint:#8b93a3;
+    --bg:#f4f6fb; --surface:#ffffff; --surface-2:#f7f8fa; --line:#e6e8ee;
+    --margin:#fbe0c4; --margin-ink:#8a5316;
+    --border:#fff0c2; --border-ink:#866b14;
+    --padding:#d7ebc8; --padding-ink:#3f6b2b;
+    --content:#c7def8; --content-ink:#1b4a80;
+    --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b42318; --bad-bg:#fdecea;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#e8ebf2; --ink-soft:#a6adbd; --ink-faint:#7b8394; --bg:#0f1218; --surface:#171b22; --surface-2:#1e232c; --line:#2a2f3a; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 22px 80px;display:grid;grid-template-columns:230px 1fr;gap:30px}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.25;margin:0}
+  kbd{background:var(--surface);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font:600 13px ui-monospace,monospace;color:var(--ink);white-space:nowrap}
+  code{font:13.5px ui-monospace,monospace;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+
+  header.top{grid-column:1 / -1;display:flex;align-items:center;gap:18px;margin-bottom:6px}
+  header.top .logo{width:60px;height:60px;flex:0 0 auto}
+  header.top h1{font-size:30px;font-weight:650}
+  header.top p{margin:4px 0 0;color:var(--ink-soft);font-size:15px}
+
+  nav.toc{position:sticky;top:80px;align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14px;max-height:calc(100vh - 100px);overflow:auto}
+  nav.toc b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-faint);margin:14px 6px 6px}
+  nav.toc b:first-child{margin-top:0}
+  nav.toc a{display:block;color:var(--ink-soft);padding:5px 9px;border-radius:8px}
+  nav.toc a:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+
+  main{min-width:0}
+  section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-bottom:22px;box-shadow:0 1px 0 rgba(20,30,60,.03);scroll-margin-top:80px}
+  section h2{font-size:23px;font-weight:650;display:flex;align-items:center;gap:11px}
+  section h2 .n{width:30px;height:30px;flex:0 0 auto;border-radius:9px;background:var(--brand);color:#fff;font-size:15px;font-weight:700;display:grid;place-items:center}
+  h3{font-size:17px;font-weight:600;margin:22px 0 8px}
+  .lead{color:var(--ink-soft);font-size:16px;margin:10px 0 16px}
+  p{margin:10px 0}
+  .tag{display:inline-block;font:700 11px/1 ui-monospace,monospace;letter-spacing:.4px;color:var(--brand);border:1px solid var(--brand);border-radius:999px;padding:4px 9px;vertical-align:middle;text-transform:uppercase}
+
+  .plain{background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px}
+  .plain b{color:var(--brand)}
+  .note{background:#fff8ee;border:1px solid #f6dcbd;border-left:4px solid #f6b26b;border-radius:12px;padding:11px 15px;margin:14px 0;font-size:14.5px;color:#7a4a12}
+  @media (prefers-color-scheme: dark){ .note{background:#241a0e;color:#f0c088;border-color:#4a3a1e} }
+
+  figure.shot{margin:16px 0;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  figure.shot svg{max-width:100%;height:auto}
+  figure.shot figcaption{margin-top:10px;color:var(--ink-soft);font-size:13.5px}
+
+  .feat{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:flex-start}
+  .feat:first-of-type{border-top:0}
+  .feat .fic{width:40px;height:40px;flex:0 0 auto;border-radius:11px;background:var(--surface-2);border:1px solid var(--line);color:var(--brand);display:grid;place-items:center}
+  .feat .fic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .feat h4{margin:2px 0 2px;font-size:15.5px;font-weight:650}
+  .feat h4 .sk{margin-left:8px;font-weight:400}
+  .feat p{margin:0;color:var(--ink-soft);font-size:14.5px}
+  .keycap{display:inline-block;font:700 11px/1 ui-monospace,monospace;background:var(--brand);color:#fff;border-radius:6px;padding:3px 7px;vertical-align:middle}
+
+  ol.steps{counter-reset:s;list-style:none;margin:12px 0;padding:0}
+  ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 38px;border-bottom:1px dashed var(--line)}
+  ol.steps li:last-child{border-bottom:0}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font:700 12px/1 sans-serif;display:grid;place-items:center}
+
+  table.keys{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+  table.keys td{padding:8px 10px;border-bottom:1px solid var(--line)}
+  table.keys td:first-child{width:130px;white-space:nowrap}
+  table.keys tr:last-child td{border-bottom:0}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+  @media (max-width:900px){ .wrap{grid-template-columns:1fr} nav.toc{position:static;max-height:none} .cols{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<style>
+  nav.site{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+  nav.site .site-row{max-width:1120px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:18px;height:60px}
+  nav.site .site-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+  nav.site .site-brand svg{width:28px;height:28px}
+  nav.site .site-links{margin-left:auto;display:flex;align-items:center;gap:20px}
+  nav.site .site-links a{color:var(--ink-soft);font-size:15px;text-decoration:none}
+  nav.site .site-links a:hover{color:var(--ink)}
+  nav.site .site-links a.on{color:var(--ink);font-weight:600}
+  nav.site .site-cta{background:var(--brand)!important;color:#fff!important;font-weight:600;border-radius:10px;padding:9px 16px}
+  nav.site .site-cta:hover{background:#2b3fb5!important}
+  @media (max-width:720px){ nav.site .site-links a.hidesm{display:none} }
+  footer.site{border-top:1px solid var(--line);background:var(--surface);margin-top:30px}
+  footer.site .site-frow{max-width:1120px;margin:0 auto;padding:36px 22px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;color:var(--ink-soft);font-size:14px}
+  footer.site .fb{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink)}
+  footer.site .fb svg{width:24px;height:24px}
+  footer.site .fcols{display:flex;gap:44px;flex-wrap:wrap}
+  footer.site .fcols b{display:block;color:var(--ink);font-size:13px;margin-bottom:8px}
+  footer.site .fcols a{display:block;color:var(--ink-soft);padding:3px 0;text-decoration:none}
+  footer.site .fcols a:hover{color:var(--ink)}
+</style>
+<nav class="site"><div class="site-row">
+  <a class="site-brand" href="index.html"><svg viewBox="0 0 120 120" fill="none"><rect x="6" y="6" width="108" height="108" rx="26" fill="#f6b26b"/><rect x="21" y="21" width="78" height="78" rx="18" fill="#ffe599"/><rect x="34" y="34" width="52" height="52" rx="12" fill="#93c47d"/><rect x="47" y="47" width="26" height="26" rx="6" fill="#4361ee"/></svg>CSSpect</a>
+  <div class="site-links">
+    <a class="hidesm" href="index.html#features">Features</a>
+    <a class="hidesm" href="index.html#private">Privacy</a>
+    <a class="on" href="HELP.html">Guide</a>
+    <a class="site-cta" href="index.html#start">Get early access</a>
+  </div>
+</div></nav>
+<div class="wrap">
+  <header class="top">
+    <svg class="logo" viewBox="0 0 120 120" fill="none"><rect x="6" y="6" width="108" height="108" rx="26" fill="#f6b26b"/><rect x="21" y="21" width="78" height="78" rx="18" fill="#ffe599"/><rect x="34" y="34" width="52" height="52" rx="12" fill="#93c47d"/><rect x="47" y="47" width="26" height="26" rx="6" fill="#4361ee"/></svg>
+    <div>
+      <h1>CSSpect — the friendly guide</h1>
+      <p>Look at any website, understand how it's built, and tweak it — no coding needed. Plain English, with pictures. <b>Version 1.0.</b></p>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <b>Start here</b>
+    <a href="#what">What is CSSpect?</a>
+    <a href="#new">What&rsquo;s in 1.0</a>
+    <a href="#start">Getting started</a>
+    <a href="#toolbar">The toolbar tour</a>
+    <b>Look &amp; measure</b>
+    <a href="#inspect">Inspect</a>
+    <a href="#contrast">Accessibility &amp; contrast</a>
+    <a href="#spacing">Spacing</a>
+    <a href="#guides">Guides</a>
+    <b>Change things</b>
+    <a href="#smart">The smart editor</a>
+    <a href="#move">Move</a>
+    <a href="#style">Style editor</a>
+    <a href="#type">Typography</a>
+    <a href="#text">Edit text</a>
+    <a href="#hue">Hue shift</a>
+    <a href="#shadow">Shadow</a>
+    <a href="#position">Position</a>
+    <a href="#align">Align</a>
+    <b>Power tools</b>
+    <a href="#overlay">Design overlay</a>
+    <a href="#panel">The editor panel</a>
+    <a href="#overview">Page overview</a>
+    <a href="#force">Hover &amp; focus states</a>
+    <a href="#search">Search</a>
+    <a href="#responsive">Responsive preview</a>
+    <a href="#pause">Preview mode</a>
+    <a href="#capture">Capture &amp; annotate</a>
+    <a href="#settings">Settings</a>
+    <b>Reference</b>
+    <a href="#keys">Keyboard shortcuts</a>
+    <a href="#faq">FAQ &amp; fixes</a>
+  </nav>
+
+  <main>
+
+  <section id="what">
+    <h2><span class="n">?</span> What is CSSpect?</h2>
+    <p class="lead">CSSpect is a little toolkit that sits on top of any web page and lets you <b>peek under the hood</b> and <b>make changes</b> — colours, spacing, text — just by pointing and clicking.</p>
+    <div class="plain"><b>In plain words:</b> imagine a website is a printed magazine page. CSSpect is a magnifying glass <em>and</em> a set of coloured pens. Zoom in to see how big the margins are and which font was used, then grab a pen and nudge things around — without sending anything back to the printer.</div>
+    <p>Nothing you do is permanent. Your edits live only in your own browser window. The moment you refresh the page, everything snaps back to normal — so you can experiment freely and never break the real website.</p>
+    <div class="cols">
+      <div>
+        <h3>What people use it for</h3>
+        <p style="color:var(--ink-soft);font-size:14.5px">Checking whether text is easy to read, trying a new colour before asking a developer, measuring gaps, spotting accessibility problems, and grabbing a labelled screenshot to share.</p>
+      </div>
+      <div>
+        <h3>Who it's for</h3>
+        <p style="color:var(--ink-soft);font-size:14.5px">Designers, writers, testers, product managers, students — anyone curious how a page is put together. You do <em>not</em> need to know CSS.</p>
+      </div>
+    </div>
+    <div class="note"><b>Good to know:</b> "CSS" is just the language that controls how a web page <em>looks</em> — colours, sizes, spacing. CSSpect shows you that language in plain terms and lets you play with it safely.</div>
+  </section>
+
+  <section id="new">
+    <h2><span class="n">★</span> What&rsquo;s in 1.0</h2>
+    <p class="lead">The highlights — CSSpect opens straight into editing and adapts to whatever you click.</p>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 14l3 3-3 3"/></svg></div><div><h4>Opens in Edit mode</h4><p>Start CSSpect and the editor is already open on the right, waiting for you to click something.</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div><div><h4>A smarter editor</h4><p>Click text, a button, an image, a row of cards or a form field — the controls that suit it come first. See <a href="#smart">The smart editor</a>.</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16z"/></svg></div><div><h4>Double-click to edit text</h4><p>Edit words right on the page, like in your browser&rsquo;s developer tools. <kbd>Enter</kbd> saves, <kbd>Esc</kbd> cancels.</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg></div><div><h4>Page overview</h4><p>Every colour, spacing step, type size and effect on the page — and where each is used. See <a href="#overview">Page overview</a>.</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M5 19L19 5"/><path d="M10 5h9v9"/></svg></div><div><h4>Mark up screenshots</h4><p>Arrows, boxes, notes, highlights and blur on any capture, with zoom and undo. See <a href="#capture">Capture &amp; annotate</a>.</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="12" height="9" rx="1"/><rect x="16" y="7.5" width="5.5" height="11" rx="1"/></svg></div><div><h4>Responsive that just works</h4><p>Edit, undo and redo inside the responsive preview exactly like on the normal page — even on apps like SharePoint.</p></div></div>
+  </section>
+
+  <section id="start">
+    <h2><span class="n">1</span> Getting started</h2>
+    <p class="lead">Turning CSSpect on takes one click. Here's the whole flow.</p>
+    <ol class="steps">
+      <li><b>Open it.</b> Click the CSSpect icon (the stack of coloured squares) in your browser toolbar. The first time, a welcome screen appears — click <b>Start checking</b>.</li>
+      <li><b>The editor is already open.</b> CSSpect starts in Edit mode, with the editor on the right saying &ldquo;Select an element to edit&rdquo;.</li>
+      <li><b>Click something on the page.</b> The editor fills with the right controls for it — text, button, image, layout and so on.</li>
+      <li><b>Change it.</b> Type a value, pick a colour, or double-click text to edit the words in place. Changes show live. <kbd>⌘Z</kbd> undoes anything.</li>
+      <li><b>Need the real page?</b> Press <kbd>U</kbd> for Preview mode (open menus, fill forms), then <kbd>I</kbd> to come back. Refreshing the page clears every edit.</li>
+    </ol>
+    <div class="plain"><b>The golden rule:</b> <em>click to choose, then act.</em> Almost everything follows this one pattern — first pick the thing, then use a tool on it.</div>
+    <figure class="shot">
+      <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three steps: pick a tool, click an element, read or edit the panel">
+        <defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#8b93a3"/></marker></defs>
+        <rect x="30" y="40" width="52" height="130" rx="13" fill="#f7f8fa" stroke="#e6e8ee"/>
+        <rect x="42" y="54" width="28" height="28" rx="8" fill="#4361ee"/>
+        <rect x="42" y="90" width="28" height="28" rx="8" fill="#fff" stroke="#e6e8ee"/>
+        <rect x="42" y="126" width="28" height="28" rx="8" fill="#fff" stroke="#e6e8ee"/>
+        <text x="56" y="192" font-size="12" fill="#5b6270" text-anchor="middle" font-family="sans-serif">1. Pick a tool</text>
+        <path d="M110 105 h44" stroke="#8b93a3" stroke-width="2" fill="none" marker-end="url(#a)"/>
+        <rect x="180" y="40" width="150" height="130" rx="10" fill="#f7f8fa" stroke="#e6e8ee"/>
+        <rect x="205" y="72" width="100" height="46" rx="8" fill="#fff" stroke="#4361ee" stroke-width="2"/>
+        <circle cx="252" cy="95" r="7" fill="none" stroke="#4361ee" stroke-width="2"/>
+        <path d="M257 100 l9 9" stroke="#4361ee" stroke-width="2.5"/>
+        <text x="255" y="192" font-size="12" fill="#5b6270" text-anchor="middle" font-family="sans-serif">2. Click an element</text>
+        <path d="M358 105 h44" stroke="#8b93a3" stroke-width="2" fill="none" marker-end="url(#a)"/>
+        <rect x="428" y="40" width="180" height="130" rx="10" fill="#fff" stroke="#e6e8ee"/>
+        <rect x="428" y="40" width="180" height="26" rx="10" fill="#4361ee"/>
+        <text x="518" y="57" font-size="12" fill="#fff" text-anchor="middle" font-family="sans-serif">CSSpect</text>
+        <rect x="444" y="82" width="148" height="11" rx="4" fill="#f0f2f7"/>
+        <rect x="444" y="102" width="120" height="11" rx="4" fill="#f0f2f7"/>
+        <rect x="444" y="122" width="140" height="11" rx="4" fill="#f0f2f7"/>
+        <rect x="444" y="142" width="96" height="11" rx="4" fill="#f0f2f7"/>
+        <text x="518" y="192" font-size="12" fill="#5b6270" text-anchor="middle" font-family="sans-serif">3. Read or edit</text>
+      </svg>
+      <figcaption>The rhythm of CSSpect: pick a tool → click something → the panel shows you everything.</figcaption>
+    </figure>
+  </section>
+
+  <section id="toolbar">
+    <h2><span class="n">2</span> The toolbar tour</h2>
+    <p class="lead">The toolbar is your control panel. Buttons are sorted into small groups so related jobs sit together. Click the little arrow on a group to see everything inside it.</p>
+    <div class="plain"><b>Think of it like a kitchen drawer organiser:</b> the "look at things" tools are in one slot, the "change things" tools in another. You open a slot, pick the tool you need, and get to work.</div>
+    <figure class="shot">
+      <svg viewBox="0 0 660 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The CSSpect toolbar with its groups labelled">
+        <!-- rail -->
+        <rect x="40" y="20" width="58" height="290" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+        <!-- logo -->
+        <rect x="55" y="34" width="28" height="28" rx="8" fill="none"/>
+        <rect x="55" y="34" width="28" height="28" rx="8" fill="#f6b26b"/><rect x="60" y="39" width="18" height="18" rx="5" fill="#ffe599"/><rect x="64" y="43" width="10" height="10" rx="3" fill="#93c47d"/><rect x="67" y="46" width="4" height="4" rx="1" fill="#4361ee"/>
+        <line x1="52" y1="72" x2="86" y2="72" stroke="var(--line)"/>
+        <!-- pause -->
+        <rect x="55" y="80" width="28" height="28" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+        <rect x="64" y="88" width="4" height="12" rx="1" fill="var(--ink-soft)"/><rect x="70" y="88" width="4" height="12" rx="1" fill="var(--ink-soft)"/>
+        <line x1="52" y1="116" x2="86" y2="116" stroke="var(--line)"/>
+        <!-- inspect group (active) -->
+        <rect x="55" y="124" width="28" height="28" rx="8" fill="var(--brand)"/>
+        <circle cx="66" cy="135" r="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M70 139 l5 5" stroke="#fff" stroke-width="2"/>
+        <!-- edit group -->
+        <rect x="55" y="160" width="28" height="28" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+        <path d="M62 178 l14 -14 3 3 -14 14z" fill="var(--ink-soft)"/>
+        <!-- overlay -->
+        <rect x="55" y="196" width="28" height="28" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+        <rect x="62" y="203" width="14" height="14" rx="3" fill="none" stroke="var(--ink-soft)" stroke-width="2"/>
+        <line x1="52" y1="232" x2="86" y2="232" stroke="var(--line)"/>
+        <!-- capture -->
+        <rect x="55" y="240" width="28" height="28" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+        <rect x="61" y="247" width="16" height="12" rx="3" fill="none" stroke="var(--ink-soft)" stroke-width="2"/><circle cx="69" cy="253" r="3" fill="none" stroke="var(--ink-soft)" stroke-width="2"/>
+        <!-- edits count -->
+        <circle cx="69" cy="288" r="12" fill="none" stroke="var(--line)"/><text x="69" y="292" font-size="12" fill="var(--ink-soft)" text-anchor="middle" font-family="ui-monospace,monospace">3</text>
+        <!-- labels -->
+        <g font-family="sans-serif" font-size="13" fill="var(--ink)">
+          <path d="M98 96 h40" stroke="var(--ink-faint)"/><text x="146" y="100">Preview — click the real page</text>
+          <path d="M98 138 h40" stroke="var(--ink-faint)"/><text x="146" y="142" font-weight="600">Inspect group — look &amp; measure</text>
+          <path d="M98 174 h40" stroke="var(--ink-faint)"/><text x="146" y="178" font-weight="600">Edit group — change things</text>
+          <path d="M98 210 h40" stroke="var(--ink-faint)"/><text x="146" y="214">Design overlay — compare a mock-up</text>
+          <path d="M98 254 h40" stroke="var(--ink-faint)"/><text x="146" y="258">Capture — screenshot, record, export</text>
+          <path d="M98 288 h40" stroke="var(--ink-faint)"/><text x="146" y="292">Your edit count — click to review</text>
+        </g>
+      </svg>
+      <figcaption>The toolbar, top to bottom. The highlighted button is the tool you're currently using.</figcaption>
+    </figure>
+    <div class="note"><b>Tip:</b> every tool also has a one-letter keyboard shortcut (shown throughout this guide). Once you learn a few, you'll fly. Press <kbd>?</kbd> any time for a quick reminder card.</div>
+  </section>
+
+  <section id="inspect">
+    <h2><span class="n">3</span> Inspect <span class="tag">key: I</span></h2>
+    <p class="lead">Point at anything and CSSpect tells you exactly what it is — the font, the size, the colours, the spacing — in a small floating label.</p>
+    <div class="plain"><b>Like a "reveal" tool:</b> hover over a headline and a sticky note pops up saying "this is 24-pixel bold DM Sans, dark grey." Click to pin that note so it stays put.</div>
+    <figure class="shot">
+      <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hovering an element shows a popover with its font, size and colour">
+        <rect x="30" y="30" width="240" height="150" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+        <rect x="55" y="70" width="170" height="26" rx="5" fill="var(--surface)" stroke="var(--brand)" stroke-width="2"/>
+        <text x="66" y="88" font-size="15" font-weight="700" fill="var(--ink)" font-family="sans-serif">Big headline</text>
+        <path d="M150 110 l8 8" stroke="var(--brand)" stroke-width="2.5"/><circle cx="146" cy="106" r="6" fill="none" stroke="var(--brand)" stroke-width="2"/>
+        <!-- popover -->
+        <rect x="300" y="40" width="230" height="140" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="318" y="66" font-size="13" font-weight="700" fill="var(--ink)" font-family="sans-serif">h1.title</text>
+        <g font-family="ui-monospace,monospace" font-size="12" fill="var(--ink-soft)">
+          <text x="318" y="92">font</text><text x="512" y="92" text-anchor="end" fill="var(--ink)">DM Sans 700</text>
+          <text x="318" y="114">size</text><text x="512" y="114" text-anchor="end" fill="var(--ink)">24 px</text>
+          <text x="318" y="136">colour</text><rect x="470" y="126" width="12" height="12" rx="3" fill="#1f2430"/><text x="512" y="136" text-anchor="end" fill="var(--ink)">#1F2430</text>
+          <text x="318" y="158">spacing</text><text x="512" y="158" text-anchor="end" fill="var(--ink)">16 · 24</text>
+        </g>
+      </svg>
+      <figcaption>Hover to peek, click to pin. The label lists the font, size, colour and spacing of whatever you point at.</figcaption>
+    </figure>
+    <p><b>Inspecting a dropdown's values:</b> menus and dropdowns normally close the moment you try to click them with a tool. With an inspect tool active, press <kbd>C</kbd> — CSSpect hands the page back for about <b>10 seconds</b>. Open the dropdown, hover the value you want, and press <kbd>C</kbd> (or <kbd>Enter</kbd>) to <b>grab it</b> — or just wait and it captures automatically when the time's up. <kbd>Esc</kbd> cancels. (Note: the native browser <code>&lt;select&gt;</code> popup is drawn by your operating system, not the page, so no in-page tool can read those — this trick is for custom/site-built dropdowns.)</p>
+  </section>
+
+  <section id="contrast">
+    <h2><span class="n">4</span> Accessibility &amp; contrast <span class="tag">key: X</span></h2>
+    <p class="lead">Checks whether your text is easy to read — especially for people with low vision. It measures the "contrast" between the text colour and the background behind it, and gives it a simple pass or fail.</p>
+    <div class="plain"><b>What is contrast?</b> It's how much the text stands out from its background. Black on white = easy. Light grey on white = hard. CSSpect turns that into a score and two badges: <b>AA</b> (the everyday standard) and <b>AAA</b> (the stricter one).</div>
+    <figure class="shot">
+      <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A contrast card showing a ratio and pass or fail badges">
+        <!-- good -->
+        <rect x="30" y="30" width="230" height="140" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+        <rect x="46" y="46" width="198" height="46" rx="8" fill="#ffffff" stroke="var(--line)"/>
+        <text x="60" y="76" font-size="18" font-weight="700" fill="#1f2430" font-family="sans-serif">Easy to read</text>
+        <text x="46" y="120" font-size="26" font-weight="700" fill="var(--ink)" font-family="ui-monospace,monospace">12.6</text>
+        <text x="120" y="120" font-size="12" fill="var(--ink-soft)" font-family="sans-serif">on #FFFFFF</text>
+        <rect x="46" y="132" width="52" height="24" rx="7" fill="var(--ok-bg)"/><text x="72" y="148" font-size="12" font-weight="700" fill="var(--ok)" text-anchor="middle" font-family="sans-serif">AA ✓</text>
+        <rect x="104" y="132" width="58" height="24" rx="7" fill="var(--ok-bg)"/><text x="133" y="148" font-size="12" font-weight="700" fill="var(--ok)" text-anchor="middle" font-family="sans-serif">AAA ✓</text>
+        <!-- bad -->
+        <rect x="300" y="30" width="230" height="140" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+        <rect x="316" y="46" width="198" height="46" rx="8" fill="#ffffff" stroke="var(--line)"/>
+        <text x="330" y="76" font-size="18" font-weight="700" fill="#c9ccd3" font-family="sans-serif">Hard to read</text>
+        <text x="316" y="120" font-size="26" font-weight="700" fill="var(--ink)" font-family="ui-monospace,monospace">1.6</text>
+        <text x="390" y="120" font-size="12" fill="var(--ink-soft)" font-family="sans-serif">on #FFFFFF</text>
+        <rect x="316" y="132" width="52" height="24" rx="7" fill="var(--bad-bg)"/><text x="342" y="148" font-size="12" font-weight="700" fill="var(--bad)" text-anchor="middle" font-family="sans-serif">AA ✕</text>
+        <rect x="374" y="132" width="58" height="24" rx="7" fill="var(--bad-bg)"/><text x="403" y="148" font-size="12" font-weight="700" fill="var(--bad)" text-anchor="middle" font-family="sans-serif">AAA ✕</text>
+      </svg>
+      <figcaption>Left passes easily; right fails. Aim for at least an <b>AA ✓</b> on normal body text.</figcaption>
+    </figure>
+    <p>This tool also shows each item's <b>role</b> (is it a button? a heading? a link?) and whether images have descriptive "alt" text — the wording a screen reader speaks aloud. Great for a quick accessibility once-over.</p>
+  </section>
+
+  <section id="spacing">
+    <h2><span class="n">5</span> Spacing <span class="tag">key: M</span></h2>
+    <p class="lead">Shows and adjusts the empty space in and around an element. Every box on a web page has three layers of space, and CSSpect colours each one so you can see them at a glance.</p>
+    <div class="plain"><b>The picture-frame analogy:</b> think of a framed photo. The <b style="color:var(--padding-ink)">padding</b> is the white mat between the photo and the frame. The <b style="color:var(--border-ink)">border</b> is the frame itself. The <b style="color:var(--margin-ink)">margin</b> is the gap between this frame and the next one on the wall.</div>
+    <figure class="shot">
+      <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The box model: margin, border, padding and content as nested coloured layers">
+        <rect x="30" y="20" width="380" height="220" rx="14" fill="#fbe0c4"/>
+        <text x="44" y="38" font-size="11" font-weight="700" fill="#8a5316" font-family="ui-monospace,monospace">MARGIN — space outside</text>
+        <rect x="64" y="52" width="312" height="156" rx="12" fill="#fff0c2"/>
+        <text x="78" y="70" font-size="11" font-weight="700" fill="#866b14" font-family="ui-monospace,monospace">BORDER — the edge</text>
+        <rect x="98" y="84" width="244" height="92" rx="10" fill="#d7ebc8"/>
+        <text x="112" y="102" font-size="11" font-weight="700" fill="#3f6b2b" font-family="ui-monospace,monospace">PADDING — space inside</text>
+        <rect x="132" y="116" width="176" height="46" rx="8" fill="#c7def8"/>
+        <text x="220" y="144" font-size="12" font-weight="700" fill="#1b4a80" text-anchor="middle" font-family="ui-monospace,monospace">CONTENT</text>
+        <!-- arrow keys -->
+        <g transform="translate(430,110)">
+          <rect x="0" y="0" width="26" height="26" rx="6" fill="var(--surface)" stroke="var(--line)"/><path d="M13 8 l-5 6 h10z" fill="var(--ink-soft)"/>
+          <rect x="0" y="30" width="26" height="26" rx="6" fill="var(--surface)" stroke="var(--line)"/><path d="M13 52 l-5 -6 h10z" fill="var(--ink-soft)"/>
+          <text x="13" y="78" font-size="11" fill="var(--ink-soft)" text-anchor="middle" font-family="sans-serif">nudge</text>
+          <text x="13" y="92" font-size="11" fill="var(--ink-soft)" text-anchor="middle" font-family="sans-serif">1px</text>
+        </g>
+      </svg>
+      <figcaption>Select an element, then press the <kbd>↑</kbd><kbd>↓</kbd> arrow keys to add or remove margin. Hold <kbd>Alt</kbd> to change padding instead.</figcaption>
+    </figure>
+    <p>You'll see these exact colours again inside the editor panel's "box model" control, so once you learn them here, they'll feel familiar everywhere.</p>
+  </section>
+
+  <section id="guides">
+    <h2><span class="n">6</span> Guides <span class="tag">key: G</span></h2>
+    <p class="lead">Draws measuring lines from the element you picked to the edges of the screen (and to nearby elements), with the exact pixel distances — like a ruler that snaps into place.</p>
+    <div class="plain"><b>Like the alignment lines in a slideshow app:</b> when you drag a shape and those dotted "you're lined up now" lines appear — Guides gives you that, on any website, with numbers attached.</div>
+    <figure class="shot">
+      <svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dashed measuring lines with pixel labels around a selected box">
+        <rect x="20" y="20" width="480" height="180" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+        <rect x="200" y="80" width="120" height="60" rx="8" fill="var(--surface)" stroke="var(--brand)" stroke-width="2"/>
+        <line x1="20" y1="110" x2="200" y2="110" stroke="var(--brand)" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <line x1="320" y1="110" x2="500" y2="110" stroke="var(--brand)" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <line x1="260" y1="20" x2="260" y2="80" stroke="var(--brand)" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <line x1="260" y1="140" x2="260" y2="200" stroke="var(--brand)" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <g font-family="ui-monospace,monospace" font-size="12" fill="var(--brand)">
+          <rect x="96" y="98" width="34" height="20" rx="5" fill="var(--surface)" stroke="var(--brand)"/><text x="113" y="112" text-anchor="middle">180</text>
+          <rect x="393" y="98" width="34" height="20" rx="5" fill="var(--surface)" stroke="var(--brand)"/><text x="410" y="112" text-anchor="middle">180</text>
+          <rect x="243" y="40" width="34" height="20" rx="5" fill="var(--surface)" stroke="var(--brand)"/><text x="260" y="54" text-anchor="middle">60</text>
+          <rect x="243" y="160" width="34" height="20" rx="5" fill="var(--surface)" stroke="var(--brand)"/><text x="260" y="174" text-anchor="middle">60</text>
+        </g>
+      </svg>
+      <figcaption>Guides answer "how far is this from everything around it?" without you counting pixels by hand.</figcaption>
+    </figure>
+  </section>
+
+  <section id="smart">
+    <h2><span class="n">★</span> The smart editor</h2>
+    <p class="lead">Whatever you click, the top of the editor shows a <b>&ldquo;for this element&rdquo;</b> block with the controls you most likely want, plus one-click actions. Everything else is one tap away under <b>More</b>.</p>
+    <div class="plain"><b>Like a toolbox that hands you the right tool:</b> click a heading and you get text tools; click a photo and you get image tools.</div>
+    <table class="keys">
+      <tr><td><b>Text</b></td><td>Edit words · size · weight · colour · align · font · line height</td></tr>
+      <tr><td><b>Button</b></td><td>Edit label · background · text colour · size · roundness · padding</td></tr>
+      <tr><td><b>Image</b></td><td>Replace image · Download · width · height · fit · roundness · opacity</td></tr>
+      <tr><td><b>Layout</b></td><td>Direction · justify · align · gap · background · spacing (for rows and grids)</td></tr>
+      <tr><td><b>Box</b></td><td>Background · spacing · roundness · border · shadow</td></tr>
+      <tr><td><b>Form field</b></td><td>Placeholder · border · background · colour · size · roundness</td></tr>
+    </table>
+    <p style="margin-top:14px">Every element also gets <b>Duplicate</b> and <b>Hide</b>. To change words, <b>double-click the text</b> on the page or use <b>Edit words</b> — <kbd>Enter</kbd> saves, <kbd>Esc</kbd> cancels, <kbd>⌘Z</kbd> undoes. Buttons with an icon inside open the Text panel instead, so the icon isn&rsquo;t lost.</p>
+  </section>
+
+  <section id="move">
+    <h2><span class="n">7</span> Move <span class="tag">key: V</span></h2>
+    <p class="lead">The everyday "select and adjust" tool. Click an element to select it, then use the arrow keys to nudge it a pixel at a time, or drag its handles to resize it.</p>
+    <div class="plain"><b>Like selecting a box in a drawing app:</b> once it's selected, the arrow keys shuffle it around and the corner handles stretch it. Hold <kbd>Shift</kbd> while nudging to jump 10 pixels at a time instead of 1.</div>
+    <figure class="shot">
+      <svg viewBox="0 0 520 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A selected box with resize handles and arrow-key nudging">
+        <rect x="30" y="20" width="460" height="140" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+        <rect x="150" y="55" width="130" height="70" rx="8" fill="var(--surface)" stroke="var(--brand)" stroke-width="2"/>
+        <g fill="var(--brand)"><rect x="145" y="50" width="10" height="10" rx="2"/><rect x="275" y="50" width="10" height="10" rx="2"/><rect x="145" y="120" width="10" height="10" rx="2"/><rect x="275" y="120" width="10" height="10" rx="2"/></g>
+        <g transform="translate(360,60)">
+          <rect x="30" y="0" width="26" height="26" rx="6" fill="var(--surface)" stroke="var(--line)"/><path d="M43 8 l-5 6 h10z" fill="var(--ink-soft)"/>
+          <rect x="0" y="30" width="26" height="26" rx="6" fill="var(--surface)" stroke="var(--line)"/><path d="M8 43 l6 -5 v10z" fill="var(--ink-soft)"/>
+          <rect x="30" y="30" width="26" height="26" rx="6" fill="var(--surface)" stroke="var(--line)"/><path d="M43 52 l-5 -6 h10z" fill="var(--ink-soft)"/>
+          <rect x="60" y="30" width="26" height="26" rx="6" fill="var(--surface)" stroke="var(--line)"/><path d="M78 43 l-6 -5 v10z" fill="var(--ink-soft)"/>
+        </g>
+      </svg>
+      <figcaption>Blue handles = selected. Arrow keys nudge; drag a corner to resize.</figcaption>
+    </figure>
+  </section>
+
+  <section id="style">
+    <h2><span class="n">8</span> Style editor <span class="tag">key: S</span></h2>
+    <p class="lead">The big one. Opens a panel with friendly controls for everything about the selected element — its size, spacing, colours, text and effects — grouped into tidy sections.</p>
+    <div class="plain"><b>Like the "Format" sidebar in a document editor:</b> every setting has a plain-English label on top and the technical name underneath in grey. Change a number or pick a colour, and the page updates instantly.</div>
+    <figure class="shot">
+      <svg viewBox="0 0 340 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The style editor panel with grouped sections">
+        <rect x="10" y="10" width="320" height="280" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+        <rect x="10" y="10" width="320" height="34" rx="14" fill="var(--brand)"/>
+        <text x="28" y="32" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">CSSpect · Edit</text>
+        <!-- tabs -->
+        <g font-family="sans-serif" font-size="11" fill="var(--ink-soft)"><text x="28" y="62" fill="var(--brand)" font-weight="700">Edit</text><text x="72" y="62">Page</text><text x="118" y="62">CSS</text><text x="158" y="62">Diff</text></g>
+        <line x1="24" y1="72" x2="316" y2="72" stroke="var(--line)"/>
+        <!-- filter -->
+        <rect x="24" y="82" width="292" height="26" rx="8" fill="var(--surface-2)" stroke="var(--line)"/><text x="38" y="99" font-size="11" fill="var(--ink-faint)" font-family="sans-serif">find a property…</text>
+        <!-- groups -->
+        <g font-family="ui-monospace,monospace" font-size="10" fill="var(--ink-soft)">
+          <text x="24" y="130">SPACING &amp; SIZE</text>
+          <rect x="24" y="138" width="292" height="30" rx="7" fill="var(--surface-2)"/>
+          <text x="24" y="188">COLOUR &amp; CONTRAST</text>
+          <rect x="24" y="196" width="292" height="30" rx="7" fill="var(--surface-2)"/>
+          <text x="24" y="246">TEXT</text>
+          <rect x="24" y="254" width="292" height="30" rx="7" fill="var(--surface-2)"/>
+        </g>
+      </svg>
+      <figcaption>The Style editor panel. Everything is grouped — spacing, colour, text — and searchable with "find a property…".</figcaption>
+    </figure>
+    <p>We cover this panel in detail below in <a href="#panel">The editor panel</a>.</p>
+  </section>
+
+  <section id="type">
+    <h2><span class="n">9</span> Typography <span class="tag">key: F</span></h2>
+    <p class="lead">A quick way to fine-tune text without opening the full panel. Select some text, then use the arrow keys to change its size, line spacing and letter spacing.</p>
+    <div class="plain"><b>Like the font size stepper in a word processor</b> — but live, on any web page. <kbd>↑</kbd>/<kbd>↓</kbd> changes size, hold <kbd>Alt</kbd> for line height, and <kbd>←</kbd>/<kbd>→</kbd> spreads the letters apart or closer together.</div>
+    <figure class="shot">
+      <svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Letter A growing in size with an up arrow">
+        <text x="60" y="105" font-size="40" font-weight="700" fill="var(--ink-soft)" font-family="sans-serif">A</text>
+        <text x="130" y="105" font-size="64" font-weight="700" fill="var(--brand)" font-family="sans-serif">A</text>
+        <rect x="240" y="55" width="30" height="30" rx="7" fill="var(--surface)" stroke="var(--line)"/><path d="M255 63 l-6 8 h12z" fill="var(--brand)"/>
+        <text x="290" y="78" font-size="14" fill="var(--ink-soft)" font-family="sans-serif">press ↑ to grow the text</text>
+      </svg>
+      <figcaption>Nudge type size and spacing straight from the keyboard.</figcaption>
+    </figure>
+  </section>
+
+  <section id="text">
+    <h2><span class="n">10</span> Edit text <span class="tag">key: T</span></h2>
+    <p class="lead">Rewrite the actual words on the page. Click any text, type your new wording, and it replaces what was there — perfect for checking how a different headline or button label would look.</p>
+    <div class="plain"><b>Like double-clicking to rename a file:</b> the text becomes editable, you type, and you're done. Great for proofreading ideas or showing a client two options.</div>
+    <figure class="shot">
+      <svg viewBox="0 0 460 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A text box being edited with a cursor">
+        <rect x="30" y="35" width="400" height="50" rx="9" fill="var(--surface)" stroke="var(--brand)" stroke-width="2"/>
+        <text x="48" y="67" font-size="18" fill="var(--ink)" font-family="sans-serif">Buy now</text>
+        <line x1="128" y1="48" x2="128" y2="74" stroke="var(--brand)" stroke-width="2"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></line>
+        <text x="150" y="67" font-size="14" fill="var(--ink-faint)" font-family="sans-serif">← type to replace</text>
+      </svg>
+      <figcaption>Try out new wording instantly. (It only changes your view — the real site is untouched.)</figcaption>
+    </figure>
+  </section>
+
+  <section id="hue">
+    <h2><span class="n">11</span> Hue shift <span class="tag">key: H</span></h2>
+    <p class="lead">Slides an element's colour around the rainbow without you having to pick an exact value. Great for quickly asking "what if this blue button were green… or purple?"</p>
+    <div class="plain"><b>Like the colour slider on a smart light bulb:</b> drag left or right and the colour rotates through the spectrum. <kbd>←</kbd>/<kbd>→</kbd> shifts the hue, <kbd>↑</kbd>/<kbd>↓</kbd> makes it lighter or darker.</div>
+    <figure class="shot">
+      <svg viewBox="0 0 460 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A colour bar with a handle to shift the hue">
+        <defs><linearGradient id="hue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5555"/><stop offset="0.17" stop-color="#ffcc33"/><stop offset="0.34" stop-color="#7ed957"/><stop offset="0.5" stop-color="#33cccc"/><stop offset="0.67" stop-color="#4361ee"/><stop offset="0.84" stop-color="#a855f7"/><stop offset="1" stop-color="#ff5599"/></linearGradient></defs>
+        <rect x="40" y="45" width="380" height="26" rx="13" fill="url(#hue)"/>
+        <circle cx="230" cy="58" r="15" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+        <text x="230" y="98" font-size="12" fill="var(--ink-soft)" text-anchor="middle" font-family="sans-serif">drag or press ← → to change the colour</text>
+      </svg>
+      <figcaption>Explore colour options in seconds — no colour codes required.</figcaption>
+    </figure>
+  </section>
+
+  <section id="shadow">
+    <h2><span class="n">12</span> Shadow <span class="tag">key: D</span></h2>
+    <p class="lead">Adds or adjusts the soft drop shadow beneath an element — the effect that makes cards and buttons look like they're gently lifting off the page.</p>
+    <div class="plain"><b>Like the "drop shadow" checkbox in a design app,</b> but you steer it with the keyboard: arrow keys move the shadow's direction, and holding <kbd>Alt</kbd> makes it softer or sharper (the "blur").</div>
+    <figure class="shot">
+      <svg viewBox="0 0 460 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A card floating above its soft shadow">
+        <rect x="150" y="45" width="160" height="80" rx="12" fill="#000" opacity="0.16"/>
+        <rect x="140" y="35" width="160" height="80" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+        <path d="M330 60 h30 m0 0 l-7 -5 m7 5 l-7 5" stroke="var(--ink-soft)" fill="none" stroke-width="1.6"/>
+        <text x="360" y="80" font-size="12" fill="var(--ink-soft)" font-family="sans-serif">arrows move it</text>
+      </svg>
+      <figcaption>Give a flat element some depth, or tone down a shadow that's too heavy.</figcaption>
+    </figure>
+  </section>
+
+  <section id="position">
+    <h2><span class="n">13</span> Position <span class="tag">key: L</span></h2>
+    <p class="lead">Lets you freely drag an element anywhere, breaking it out of its normal spot in the layout — useful for "what if this badge sat in the top corner instead?"</p>
+    <div class="plain"><b>Move vs Position:</b> <b>Move</b> nudges an element within where it already lives; <b>Position</b> lets it float freely, like dragging a sticker onto the page wherever you like.</div>
+    <figure class="shot">
+      <svg viewBox="0 0 460 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An element dragged freely from its origin, shown with a dashed outline">
+        <rect x="30" y="20" width="400" height="130" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+        <rect x="60" y="55" width="90" height="50" rx="8" fill="none" stroke="var(--ink-faint)" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <text x="105" y="84" font-size="10" fill="var(--ink-faint)" text-anchor="middle" font-family="sans-serif">was here</text>
+        <path d="M155 80 h120" stroke="var(--brand)" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#pa)"/>
+        <defs><marker id="pa" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="var(--brand)"/></marker></defs>
+        <rect x="290" y="55" width="90" height="50" rx="8" fill="var(--surface)" stroke="var(--brand)" stroke-width="2"/>
+        <text x="335" y="84" font-size="11" fill="var(--brand)" text-anchor="middle" font-family="sans-serif">now here</text>
+      </svg>
+      <figcaption>Drag freely to try a new placement. Arrow keys fine-tune the exact spot.</figcaption>
+    </figure>
+  </section>
+
+  <section id="align">
+    <h2><span class="n">14</span> Align <span class="tag">key: A</span></h2>
+    <p class="lead">Lines up the items inside a container — left, centre, right, top, or bottom — the same way you'd align text or objects on a slide.</p>
+    <div class="plain"><b>Like the align buttons in a slideshow app:</b> pick the container, then the arrow keys push its contents to an edge or pull them to the middle.</div>
+    <figure class="shot">
+      <svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Items inside a box aligned to the centre">
+        <rect x="30" y="25" width="180" height="100" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+        <rect x="42" y="40" width="24" height="20" rx="4" fill="var(--ink-faint)"/><rect x="42" y="66" width="24" height="20" rx="4" fill="var(--ink-faint)"/><rect x="42" y="92" width="24" height="20" rx="4" fill="var(--ink-faint)"/>
+        <text x="120" y="140" font-size="11" fill="var(--ink-soft)" text-anchor="middle" font-family="sans-serif">left</text>
+        <path d="M225 75 h30 m0 0 l-7 -5 m7 5 l-7 5" stroke="var(--ink-soft)" fill="none" stroke-width="1.6"/>
+        <rect x="270" y="25" width="180" height="100" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+        <rect x="348" y="40" width="24" height="20" rx="4" fill="var(--brand)"/><rect x="348" y="66" width="24" height="20" rx="4" fill="var(--brand)"/><rect x="348" y="92" width="24" height="20" rx="4" fill="var(--brand)"/>
+        <text x="360" y="140" font-size="11" fill="var(--ink-soft)" text-anchor="middle" font-family="sans-serif">centred</text>
+      </svg>
+      <figcaption>Tidy up a row or column of items in one keystroke.</figcaption>
+    </figure>
+  </section>
+
+  <section id="overlay">
+    <h2><span class="n">15</span> Design overlay <span class="tag">key: O</span></h2>
+    <p class="lead">Drop a picture of the intended design on top of the real page, so you can compare "what it should look like" against "what got built" — and spot every difference.</p>
+    <div class="plain"><b>Like tracing paper over a drawing:</b> lay the mock-up on top, then fade it, slide a divider across it, or flip to "difference" mode which highlights exactly what doesn't match.</div>
+    <figure class="shot">
+      <svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A design mock-up overlaid on the live page with a split divider">
+        <rect x="30" y="20" width="460" height="160" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+        <clipPath id="lft"><rect x="30" y="20" width="230" height="160"/></clipPath>
+        <g clip-path="url(#lft)"><rect x="60" y="50" width="180" height="30" rx="6" fill="#c7def8"/><rect x="60" y="95" width="130" height="18" rx="4" fill="#d7ebc8"/><rect x="60" y="125" width="150" height="18" rx="4" fill="#d7ebc8"/></g>
+        <clipPath id="rgt"><rect x="260" y="20" width="230" height="160"/></clipPath>
+        <g clip-path="url(#rgt)"><rect x="290" y="52" width="176" height="28" rx="6" fill="var(--surface)" stroke="var(--line)"/><rect x="290" y="96" width="120" height="16" rx="4" fill="var(--surface)" stroke="var(--line)"/><rect x="290" y="126" width="150" height="16" rx="4" fill="var(--surface)" stroke="var(--line)"/></g>
+        <line x1="260" y1="20" x2="260" y2="180" stroke="var(--brand)" stroke-width="2"/>
+        <circle cx="260" cy="100" r="11" fill="var(--brand)"/><path d="M256 100 h8 M258 96 l-3 4 3 4 M262 96 l3 4 -3 4" stroke="#fff" stroke-width="1.4" fill="none"/>
+        <text x="145" y="172" font-size="11" fill="var(--ink-soft)" text-anchor="middle" font-family="sans-serif">DESIGN (mock-up)</text>
+        <text x="375" y="172" font-size="11" fill="var(--ink-soft)" text-anchor="middle" font-family="sans-serif">BUILD (real page)</text>
+      </svg>
+      <figcaption>Drag the divider to reveal the mock-up on one side and the real page on the other.</figcaption>
+    </figure>
+  </section>
+
+  <section id="panel">
+    <h2><span class="n">16</span> The editor panel — a closer look</h2>
+    <p class="lead">The editor opens on the right whenever you select something. Its tabs: <b>Edit</b>, <b>Overview</b>, <b>Page</b>, <b>CSS</b>, <b>Diff</b> and <b>Audit</b>.</p>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div><h4>Edit</h4><p>The &ldquo;for this element&rdquo; block comes first (see <a href="#smart">The smart editor</a>); the rest sits under <b>More</b>. All the controls for the selected element — spacing, colour, text, effects. Each control shows a plain label with the technical CSS name in grey underneath (click the grey name to copy it).</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/></svg></div><div><h4>Page</h4><p>A running list of every change you've made on this page, in plain English ("made the text bigger", "changed the background"). Revert any single one, or all of them, with a click.</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M8 6l-4 6 4 6M16 6l4 6-4 6"/></svg></div><div><h4>CSS</h4><p>The real CSS code for your edits, ready to copy and hand to a developer. There are one-click buttons to copy as CSS, copy as JSON, copy a plain note, or download a file.</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M4 6h7v12H4zM13 6h7v12h-7z"/></svg></div><div><h4>Diff</h4><p>A side-by-side "before and after" of every change, like a design review. The old value sits on the left in red, the new value on the right in green.</p></div></div>
+
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div><div><h4>Overview &amp; Audit</h4><p><b>Overview</b> lists every design value on the page (see <a href="#overview">Page overview</a>). <b>Audit</b> collects the issues you flag into a QA report you can export.</p></div></div>
+    <div class="note"><b>Panel floating in the middle of the page?</b> You dragged it there. <b>Double-click its header</b> to snap it back to the right edge.</div>
+
+    <h3>The box model control</h3>
+    <p>Inside the "Spacing &amp; size" group you'll find a colourful nested control. It's the picture-frame idea from the <a href="#spacing">Spacing</a> section, made editable — type into any layer to change that exact margin, border or padding.</p>
+
+    <h3>The contrast card</h3>
+    <p>The "Colour &amp; contrast" group shows the same pass/fail card from the <a href="#contrast">Accessibility</a> section, updating live as you change the text or background colour — so you can fix a failing colour right there.</p>
+
+    <h3>Find a property</h3>
+    <p>Long panel? Type in the <b>"find a property…"</b> box at the top and the controls filter down to just what you searched for. Search either the friendly name ("spacing") or the technical one ("padding").</p>
+    <figure class="shot">
+      <svg viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The find-a-property search box filtering the panel">
+        <rect x="20" y="20" width="300" height="30" rx="9" fill="var(--surface-2)" stroke="var(--line)"/>
+        <circle cx="40" cy="35" r="6" fill="none" stroke="var(--ink-soft)" stroke-width="2"/><path d="M45 40 l5 5" stroke="var(--ink-soft)" stroke-width="2"/>
+        <text x="58" y="40" font-size="13" fill="var(--ink)" font-family="sans-serif">padding</text>
+        <text x="290" y="40" font-size="11" fill="var(--ink-faint)" text-anchor="end" font-family="ui-monospace,monospace">2 matches</text>
+        <rect x="20" y="60" width="300" height="20" rx="6" fill="var(--surface-2)"/><rect x="20" y="86" width="230" height="20" rx="6" fill="var(--surface-2)"/>
+      </svg>
+      <figcaption>Type to narrow the panel to just the controls you need.</figcaption>
+    </figure>
+  </section>
+
+  <section id="overview">
+    <h2><span class="n">★</span> Page overview</h2>
+    <p class="lead">Open the <b>Overview</b> tab in the editor to see every design value the page uses, counted up: colours, spacing, type sizes, corner radius, borders and effects.</p>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div><div><h4>Find where a value is used</h4><p>Click any value to highlight every element that uses it on the page.</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></div><div><h4>Change it everywhere</h4><p>Select the elements and set a new value once — perfect for fixing &ldquo;we meant to use one grey&rdquo;.</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg></div><div><h4>Download images &amp; media</h4><p>Galleries of every image, SVG, video and audio file on the page — save one or all.</p></div></div>
+  </section>
+
+  <section id="force">
+    <h2><span class="n">17</span> Hover &amp; focus states</h2>
+    <p class="lead">Buttons and links often change when you hover over them or click into them. Normally those states are hard to inspect because they vanish the moment you move away. CSSpect can "hold" them for you.</p>
+    <div class="plain"><b>Like freezing a video frame:</b> in the Style editor's "Force state" section, switch on <code>:hover</code> or <code>:focus</code> and the element stays in that state so you can study or restyle it.</div>
+    <figure class="shot">
+      <svg viewBox="0 0 460 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Force-state chips for hover and focus">
+        <rect x="30" y="40" width="90" height="30" rx="15" fill="var(--brand)"/><text x="75" y="60" font-size="13" fill="#fff" text-anchor="middle" font-family="ui-monospace,monospace">:hover</text>
+        <rect x="132" y="40" width="90" height="30" rx="15" fill="var(--surface-2)" stroke="var(--line)"/><text x="177" y="60" font-size="13" fill="var(--ink-soft)" text-anchor="middle" font-family="ui-monospace,monospace">:focus</text>
+        <text x="250" y="60" font-size="13" fill="var(--ink-soft)" font-family="sans-serif">← switch one on to hold that state</text>
+      </svg>
+      <figcaption>Pin the hover or focus look so you can see and tweak it.</figcaption>
+    </figure>
+  </section>
+
+  <section id="search">
+    <h2><span class="n">18</span> Search <span class="tag">key: /</span></h2>
+    <p class="lead">Find any element on the page by typing part of its text or its technical selector. CSSpect jumps to each match so you don't have to hunt by eye.</p>
+    <div class="plain"><b>Like Ctrl-F on a page,</b> but it selects the actual element for you — ready for any tool. Press <kbd>Enter</kbd> to cycle through matches.</div>
+  </section>
+
+  <section id="responsive">
+    <h2><span class="n">19</span> Responsive preview <span class="tag">key: R</span></h2>
+    <p class="lead">See how the page looks on different screen sizes — phone, tablet, laptop — without resizing your window. Pick a device and the page reflows into that width.</p>
+    <p>Everything works inside the preview: click any element and the editor beside the frame fills in, double-click text to edit it, and <kbd>⌘Z</kbd> / <kbd>⌘⇧Z</kbd> undo and redo exactly as on the normal page. It also works on single-page apps such as SharePoint.</p>
+    <div class="plain"><b>Like holding the page up to differently-sized picture frames:</b> the content rearranges to fit each one, so you can check nothing breaks on a small phone.</div>
+    <figure class="shot">
+      <svg viewBox="0 0 460 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phone, tablet and desktop frames side by side">
+        <rect x="40" y="60" width="60" height="100" rx="10" fill="var(--surface)" stroke="var(--line)"/><rect x="48" y="72" width="44" height="70" rx="4" fill="var(--surface-2)"/>
+        <text x="70" y="158" font-size="10" fill="var(--ink-soft)" text-anchor="middle" font-family="sans-serif">phone</text>
+        <rect x="140" y="40" width="110" height="120" rx="10" fill="var(--surface)" stroke="var(--line)"/><rect x="150" y="52" width="90" height="90" rx="4" fill="var(--surface-2)"/>
+        <text x="195" y="158" font-size="10" fill="var(--ink-soft)" text-anchor="middle" font-family="sans-serif">tablet</text>
+        <rect x="290" y="30" width="150" height="120" rx="10" fill="var(--surface)" stroke="var(--line)"/><rect x="300" y="42" width="130" height="88" rx="4" fill="var(--surface-2)"/>
+        <text x="365" y="158" font-size="10" fill="var(--ink-soft)" text-anchor="middle" font-family="sans-serif">desktop</text>
+      </svg>
+      <figcaption>Switch device sizes to check the layout holds up everywhere.</figcaption>
+    </figure>
+    <div class="note"><b>Seeing a login or "Unauthorized" page in the preview?</b> Some apps refuse to reload inside a frame, or need a session that a fresh load doesn't have. Open the preview's <b>⋮ menu → "Snapshot page"</b> — it previews the page you're <em>already</em> looking at (no reload), so it works on logged-in and framing-protected sites. (Snapshot is a static layout view — buttons inside it won't run.)</div>
+    <figure class="shot" hidden>
+    </figure>
+  </section>
+
+  <section id="pause">
+    <h2><span class="n">20</span> Preview mode <span class="tag">key: U</span></h2>
+    <p class="lead">While CSSpect is on, clicks go to its tools. Press <kbd>U</kbd> (or <kbd>Esc</kbd>) for <b>Preview mode</b> — the page is fully clickable again (open menus and dropdowns, fill forms, follow links) without turning CSSpect off. Press <kbd>I</kbd> or <kbd>Esc</kbd> to go back to inspecting.</p>
+    <div class="plain"><b>Like a &ldquo;pass-through&rdquo; switch:</b> Preview mode hands control back to the website for a moment, then you pick up right where you left off.</div>
+  </section>
+
+  <section id="capture">
+    <h2><span class="n">21</span> Capture &amp; annotate</h2>
+    <p class="lead">The Capture group turns your findings into something you can share.</p>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-2h5L16 7"/></svg></div><div><h4>Screenshot</h4><p>Capture the element you selected, or the whole visible page, at real screen quality. The <b>Captured</b> window opens wide so you can mark it up; use its resize button to make it compact.</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M5 19L19 5"/><path d="M10 5h9v9"/></svg></div><div><h4>Annotate</h4><p>Draw arrows and boxes, add text notes, highlight, or <b>blur</b> anything private. Undo, redo, or clear with the eraser. Zoom 50&ndash;400% (or <kbd>⌘</kbd>-scroll) for fine detail, then Copy or Save.</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg></div><div><h4>Images inside the shot</h4><p>Any images or icons inside your capture are listed under it with a Download button.</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg></div><div><h4>Full-page screenshot</h4><p>Grabs the entire page top to bottom — even the parts below the fold you'd normally have to scroll to.</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></div><div><h4>Screen recording</h4><p>Record a short video of you walking through the page — handy for bug reports or showing a change in action.</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M5 20h14"/></svg></div><div><h4>Export edits</h4><p>Save all your changes as a file (CSS or a change-set) to reuse later or hand to a developer.</p></div></div>
+    <div class="note"><b>Note:</b> when exporting a screenshot, CSSpect hides its own toolbar and overlay controls so they don't end up in your picture.</div>
+  </section>
+
+  <section id="settings">
+    <h2><span class="n">22</span> Settings</h2>
+    <p class="lead">The gear icon opens a few preferences to make CSSpect feel right for you.</p>
+    <div class="cols">
+      <div><h3>Theme</h3><p style="color:var(--ink-soft);font-size:14.5px">Light, dark, or match your system automatically.</p></div>
+      <div><h3>Toolbar position</h3><p style="color:var(--ink-soft);font-size:14.5px">Dock the toolbar to any edge — left, right, top or bottom — or minimise it to a single button.</p></div>
+      <div><h3>Contrast target</h3><p style="color:var(--ink-soft);font-size:14.5px">Choose whether the accessibility check aims for the everyday <b>AA</b> standard or the stricter <b>AAA</b>.</p></div>
+      <div><h3>Nudge step</h3><p style="color:var(--ink-soft);font-size:14.5px">How many pixels the arrow keys move things by default (usually 1).</p></div>
+    </div>
+  </section>
+
+  <section id="keys">
+    <h2><span class="n">⌘</span> Keyboard shortcuts</h2>
+    <p class="lead">You never <em>have</em> to use these — every tool is a click away — but they make you much faster. Press <kbd>?</kbd> any time in CSSpect for a pop-up reminder.</p>
+    <div class="cols">
+      <table class="keys">
+        <tr><td><kbd>I</kbd></td><td>Inspect</td></tr>
+        <tr><td><kbd>X</kbd></td><td>Accessibility · contrast</td></tr>
+        <tr><td><kbd>M</kbd></td><td>Spacing (margin · padding with <kbd>Alt</kbd>)</td></tr>
+        <tr><td><kbd>G</kbd></td><td>Guides · measure</td></tr>
+        <tr><td><kbd>V</kbd></td><td>Move · resize · nudge</td></tr>
+        <tr><td><kbd>S</kbd></td><td>Style editor</td></tr>
+        <tr><td><kbd>F</kbd></td><td>Typography</td></tr>
+        <tr><td><kbd>T</kbd></td><td>Edit text</td></tr>
+      </table>
+      <table class="keys">
+        <tr><td><kbd>H</kbd></td><td>Hue shift</td></tr>
+        <tr><td><kbd>D</kbd></td><td>Shadow</td></tr>
+        <tr><td><kbd>L</kbd></td><td>Position (free drag)</td></tr>
+        <tr><td><kbd>A</kbd></td><td>Align</td></tr>
+        <tr><td><kbd>O</kbd></td><td>Design overlay</td></tr>
+        <tr><td><kbd>/</kbd></td><td>Search elements</td></tr>
+        <tr><td><kbd>R</kbd></td><td>Responsive preview</td></tr>
+        <tr><td><kbd>C</kbd></td><td>Freeze / inspect under cursor</td></tr>
+      </table>
+    </div>
+    <table class="keys">
+      <tr><td><kbd>U</kbd> / <kbd>Esc</kbd></td><td>Preview mode — use the real page; <kbd>I</kbd> or <kbd>Esc</kbd> to come back</td></tr>
+      <tr><td>Double-click</td><td>Edit the words of any text right on the page</td></tr>
+      <tr><td><kbd>Arrows</kbd></td><td>Nudge the active property (hold <kbd>Shift</kbd> for ×10)</td></tr>
+      <tr><td><kbd>⌘Z</kbd> / <kbd>⌘⇧Z</kbd></td><td>Undo / redo</td></tr>
+      <tr><td><kbd>\</kbd></td><td>Step back one layer (deselect, close a panel)</td></tr>
+      <tr><td><kbd>?</kbd></td><td>Show the shortcut reminder card</td></tr>
+    </table>
+  </section>
+
+  <section id="faq">
+    <h2><span class="n">✦</span> FAQ &amp; quick fixes</h2>
+    <h3>Will my edits change the real website?</h3>
+    <p>No. Everything happens only in your browser window and disappears when you refresh. You can't harm the live site.</p>
+    <h3>I made a mess — how do I start over?</h3>
+    <p>Press <kbd>⌘Z</kbd> to undo step by step, or open the <b>Page</b> tab and click "Revert all edits". Refreshing the page also wipes everything clean.</p>
+    <h3>I clicked something but the wrong element got selected.</h3>
+    <p>Web pages nest boxes inside boxes. Press <kbd>\</kbd> to step out to the parent, or click again more precisely. The breadcrumb at the top of the panel shows where you are.</p>
+    <h3>A menu keeps closing before I can inspect it.</h3>
+    <p>Use the freeze shortcut <kbd>C</kbd> while inspecting — it hands the page back for a few seconds so you can open the menu and hover the value, then captures it. (Native browser <code>&lt;select&gt;</code> option lists are drawn by the OS and can't be read by any in-page tool — this is for custom dropdowns.)</p>
+    <h3>The toolbar is in my way.</h3>
+    <p>Drag it to another edge, or minimise it to a single button from <a href="#settings">Settings</a>. Press <kbd>U</kbd> for Preview mode if you need the page fully clickable. If the <b>editor panel</b> is floating somewhere odd, double-click its header to snap it back.</p>
+    <h3>How do I hand my changes to a developer?</h3>
+    <p>Open the <b>CSS</b> tab and copy the code, or use <b>Export edits</b> to save a file. The <b>Diff</b> tab is a friendly before/after they'll understand at a glance.</p>
+    <h3>Does CSSpect send my data anywhere?</h3>
+    <p>No. There&rsquo;s no account and no server. Edits, measurements and screenshots stay on your computer until you export them. The only time CSSpect fetches anything is when you pick a Google font in the font list (it tells you), or click Download on an image or file — which comes from the website you&rsquo;re on.</p>
+    <div class="note" style="margin-top:20px">Still stuck? Press <kbd>?</kbd> inside CSSpect for the built-in shortcut card, or revisit the relevant section above — every tool has a picture to match.</div>
+  </section>
+
+  </main>
+</div>
+<footer class="site"><div class="site-frow">
+  <div>
+    <div class="fb"><svg viewBox="0 0 120 120" fill="none"><rect x="6" y="6" width="108" height="108" rx="26" fill="#f6b26b"/><rect x="21" y="21" width="78" height="78" rx="18" fill="#ffe599"/><rect x="34" y="34" width="52" height="52" rx="12" fill="#93c47d"/><rect x="47" y="47" width="26" height="26" rx="6" fill="#4361ee"/></svg>CSSpect</div>
+    <p style="margin:12px 0 0;max-width:32ch">Inspect, measure and fix any web page, live — right in your browser.</p>
+    <p style="margin:10px 0 0;font-size:13px">© 2026 CSSpect</p>
+  </div>
+  <div class="fcols">
+    <div><b>Product</b><a href="index.html#start">Chrome extension</a><a href="HELP.html">Guide</a><a href="index.html#features">Features</a></div>
+    <div><b>Legal</b><a href="PRIVACY-POLICY.html">Privacy policy</a></div>
+    <div><b>Contact</b><a href="mailto:csspectstudio@gmail.com">csspectstudio@gmail.com</a></div>
+  </div>
+</div></footer>
+</body>
+</html>
