@@ -51,7 +51,14 @@
   .icon-btn { width:44px; padding:0; }
   svg.i { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
 
-  .hero { padding-top:72px; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  /* Hero photo: Unsplash licence, served by picsum.photos. The scrim keeps white text readable over any part of it. */
+  .band { background:linear-gradient(90deg, rgba(8,9,12,.88), rgba(8,9,12,.68) 52%, rgba(8,9,12,.2)), #111214 url("https://picsum.photos/id/180/2000/1300") center/cover; color:#f2f2ef; }
+  .band .lead, .band .note, .band .kicker { color:#d4d5da; }
+  .band .kicker b { color:#9db0ff; }
+  .band kbd { background:transparent; border-color:#8b8d96; }
+  .band .actions a.btn { background:transparent; color:#f2f2ef; border-color:#8b8d96; }
+  .band .game { color:var(--ink); }
+  .hero { padding-top:72px; padding-bottom:72px; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
   .hero .actions { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
   .note { font-size:14px; color:var(--ink2); margin:0; }
   .game { background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:20px; box-shadow:var(--shadow); }
@@ -125,7 +132,7 @@
   .toast { position:fixed; left:50%; bottom:24px; z-index:20; transform:translate(-50%,16px); background:var(--ink); color:var(--bg); font-size:14px; font-weight:600; padding:10px 18px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
   .toast.show { opacity:1; transform:translate(-50%,0); }
   footer { text-align:center; color:var(--ink2); font-size:14px; padding:40px 24px 96px; }
-  @media (max-width:900px) { .hero, .play, .tools { grid-template-columns:1fr; } .links { display:none; } }
+  @media (max-width:900px) { .band { background-image:linear-gradient(rgba(8,9,12,.82), rgba(8,9,12,.82)), url("https://picsum.photos/id/180/1000/1600"); } .hero, .play, .tools { grid-template-columns:1fr; } .links { display:none; } }
   @media (max-width:560px) { .pair, form.fields, .gallery { grid-template-columns:1fr; } .top .btn.solid span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } section { padding-top:64px; } }
 </style>
 </head>
@@ -141,8 +148,9 @@
   <button type="button" class="btn solid js-power" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.5 6.5a8 8 0 1 0 11 0"/></svg><span class="js-power-label">Turn CSSpect on</span></button>
 </div></nav>
 
-<main class="wrap">
-  <header class="hero">
+<main>
+  <div class="band">
+  <header class="hero wrap">
     <div>
       <div class="kicker"><b>Live demo</b> / nothing to install</div>
       <h1>The build never quite matches the design.</h1>
@@ -183,7 +191,9 @@
       <ul class="finds" id="finds" aria-label="Differences found"></ul>
     </div>
   </header>
+  </div>
 
+  <div class="wrap">
   <section id="tools">
     <div class="kicker"><b>01</b> / Try each tool</div>
     <h2>Six checks, no code.</h2>
@@ -261,6 +271,7 @@
       <a class="btn solid" href="mailto:csspectstudio@gmail.com?subject=CSSpect%20early%20access">Request early access</a>
       <a class="btn ghost" href="index.html">Read more</a>
     </div>
+  </div>
   </div>
 </main>
 
