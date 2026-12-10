@@ -20,158 +20,302 @@
 <meta name="twitter:description" content="Try CSSpect free in your browser, no install: inspect styles, measure spacing, edit text and colours live, and capture annotated screenshots on a practice page.">
 <meta name="twitter:image" content="https://csspect.github.io/og-image.png">
 <style>
-  :root { --brand:#111827; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#1f2937; background:#fafafa; }
-  header { background:#111827; color:#fff; padding:48px 24px; text-align:center; }
-  header h1 { margin:0 0 8px; font-size:32px; }
-  header p { margin:0; opacity:.75; }
-  .wrap { max-width:860px; margin:0 auto; padding:32px 24px 80px; }
-  .card { background:#fff; border:1px solid #eee; border-radius:12px; padding:24px; margin:16px 0; box-shadow:0 1px 3px rgba(0,0,0,.05); }
-  .card h2 { margin:0 0 8px; font-size:20px; }
-  .cta { display:inline-block; background:#2563eb; color:#fff; text-decoration:none; padding:12px 20px; border-radius:8px; font-weight:600; }
-  .row { display:flex; gap:16px; flex-wrap:wrap; }
-  .pill { background:#eef2ff; color:#3730a3; padding:6px 12px; border-radius:999px; font-size:13px; }
-  img.avatar { width:64px; height:64px; border-radius:50%; object-fit:cover; }
-  .hero-img { width:100%; height:280px; object-fit:cover; display:block; }
-  .gallery { display:flex; gap:16px; }
-  .gallery figure { margin:0; flex:1; }
-  .gallery img { width:100%; height:150px; object-fit:cover; border-radius:10px; display:block; }
-  .gallery figcaption { font-size:12px; color:#6b7280; margin-top:6px; }
-  .feature { display:flex; gap:20px; align-items:center; }
-  .feature img { width:120px; height:120px; border-radius:12px; object-fit:cover; }
-  /* --- sign-up form (a playground of real controls for first-time users) --- */
-  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  .form-grid .full { grid-column:1 / -1; }
-  .field { display:flex; flex-direction:column; gap:6px; }
-  .field label { font-size:13px; font-weight:600; color:#374151; }
-  .field .hint { font-size:12px; color:#9ca3af; font-weight:400; }
-  .field input[type=text], .field input[type=email], .field input[type=number],
-  .field select, .field textarea {
-    width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px;
-    font:inherit; color:#1f2937; background:#fff; }
-  .field input:focus, .field select:focus, .field textarea:focus {
-    outline:none; border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,.15); }
-  .field textarea { min-height:88px; resize:vertical; }
-  .choice { display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
-  .choice label { display:flex; align-items:center; gap:7px; font-weight:400; font-size:14px; color:#374151; }
-  .switch-row { display:flex; align-items:center; gap:10px; }
-  .form-actions { display:flex; gap:12px; align-items:center; margin-top:4px; }
-  .btn { padding:11px 20px; border-radius:8px; font-weight:600; font:inherit; cursor:pointer; border:1px solid transparent; }
-  .btn-primary { background:#2563eb; color:#fff; }
-  .btn-ghost { background:#fff; color:#374151; border-color:#d1d5db; }
-  .req { color:#dc2626; }
-  @media (max-width:560px){ .form-grid { grid-template-columns:1fr; } }
-  footer { text-align:center; color:#9ca3af; padding:24px; font-size:13px; }
+  :root { --bg:#f6f6f3; --bg2:#ecece7; --surface:#fff; --ink:#111214; --ink2:#4a4d55; --line:#dcdcd5; --accent:#4361ee; --accent-ink:#fff; --ok:#15803d; --shadow:0 30px 60px -30px rgba(20,24,40,.25); color-scheme:light; }
+  :root[data-theme="dark"] { --bg:#0b0b0c; --bg2:#131315; --surface:#17171a; --ink:#f2f2ef; --ink2:#b4b5ba; --line:#2c2c32; --accent:#6b84ff; --accent-ink:#0b0b0c; --ok:#4ade80; --shadow:0 30px 60px -30px rgba(0,0,0,.7); color-scheme:dark; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none !important; animation:none !important; } }
+  body { margin:0; font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  .mono, kbd, .kicker, .tag { font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+  h1,h2,h3 { line-height:1.1; letter-spacing:-.03em; margin:0 0 14px; text-wrap:balance; }
+  h1 { font-size:clamp(40px,6.4vw,76px); }
+  h2 { font-size:clamp(28px,4vw,44px); }
+  h3 { font-size:19px; }
+  a { color:var(--accent); }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  section { padding:96px 0 0; scroll-margin-top:80px; }
+  .lead { color:var(--ink2); font-size:18px; max-width:60ch; margin:0 0 32px; }
+  .kicker { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink2); margin-bottom:14px; }
+  .kicker b { color:var(--accent); }
+  kbd { font-size:12px; border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:1px 7px; background:var(--surface); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:44px; padding:0 20px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-family:inherit; font-size:14px; font-weight:600; line-height:1; text-decoration:none; cursor:pointer; transition:transform .18s, border-color .18s; }
+  .btn:hover { transform:translateY(-2px); border-color:var(--ink2); }
+  .btn.solid { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  .top { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
+  .top .wrap { display:flex; align-items:center; gap:18px; height:68px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; color:var(--ink); text-decoration:none; margin-right:auto; }
+  .brand svg { width:28px; height:28px; }
+  .links a { color:var(--ink2); text-decoration:none; font-size:14px; font-weight:600; margin-left:22px; }
+  .links a:hover { color:var(--ink); }
+  .icon-btn { width:44px; padding:0; }
+  svg.i { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+
+  /* Hero photo: Unsplash licence, served by picsum.photos. The scrim keeps white text readable over any part of it. */
+  .band { background:linear-gradient(90deg, rgba(8,9,12,.88), rgba(8,9,12,.68) 52%, rgba(8,9,12,.2)), #111214 url("https://picsum.photos/id/180/2000/1300") center/cover; color:#f2f2ef; }
+  .band .lead, .band .note, .band .kicker { color:#d4d5da; }
+  .band .kicker b { color:#9db0ff; }
+  .band kbd { background:transparent; border-color:#8b8d96; }
+  .band .actions a.btn { background:transparent; color:#f2f2ef; border-color:#8b8d96; }
+  .band .game { color:var(--ink); }
+  .hero { padding-top:72px; padding-bottom:72px; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  .hero .actions { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+  .note { font-size:14px; color:var(--ink2); margin:0; }
+  .game { background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:20px; box-shadow:var(--shadow); }
+  .game-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .score { font-weight:700; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .tag { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink2); margin:0 0 6px; }
+  /* The mock-up keeps fixed colours in both themes: it is the thing being checked. */
+  .mock { background:#fff; color:#15171c; border:1px solid #e3e3de; border-radius:14px; padding:18px; display:flex; flex-direction:column; align-items:flex-start; }
+  .mock .badge { background:#e7edff; color:#2c43c4; font-size:11px; font-weight:700; border-radius:999px; padding:3px 10px; }
+  .mock .title { font-size:19px; font-weight:800; line-height:1.2; margin:12px 0 0; }
+  .mock .copy { font-size:13px; color:#4a4d55; margin:8px 0 0; line-height:1.5; text-align:left; }
+  .mock .gap { height:16px; width:100%; }
+  .mock .cta { background:#4361ee; color:#fff; font-size:13px; font-weight:700; border-radius:10px; padding:11px 0; width:100%; text-align:center; }
+  .mock button { font:inherit; border:0; padding:0; background:none; cursor:pointer; text-align:left; display:block; }
+  .mock button.badge { background:#e2f6e9; color:#17663a; padding:3px 10px; }
+  .mock button.title { font-size:19px; font-weight:500; margin-top:12px; color:#15171c; }
+  .mock button.copy { font-size:13px; color:#a9adb6; margin-top:8px; }
+  .mock button.gap { height:31px; }
+  .mock button.cta { background:#4361ee; color:#fff; font-size:13px; font-weight:700; border-radius:3px; padding:11px 0; text-align:center; width:100%; }
+  .mock button.found { outline:2px dashed #d9480f; outline-offset:2px; }
+  .finds { list-style:none; margin:14px 0 0; padding:0; font-size:13px; min-height:24px; }
+  .finds li { display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-top:1px solid var(--line); }
+
+  .tools { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .tool { display:flex; flex-direction:column; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px; }
+  .tool p { margin:0; color:var(--ink2); font-size:15px; }
+  .tool .ic { width:44px; height:44px; border-radius:12px; background:var(--bg2); display:grid; place-items:center; color:var(--accent); }
+  .tool label { margin-top:auto; display:flex; align-items:center; gap:10px; min-height:44px; font-size:14px; font-weight:600; cursor:pointer; border-top:1px solid var(--line); padding-top:8px; }
+  .tool input { width:18px; height:18px; accent-color:var(--ok); }
+  .tool:has(input:checked) { border-color:var(--ok); }
+  .meter { display:flex; align-items:center; gap:14px; margin-bottom:20px; font-size:14px; font-weight:600; }
+  progress { flex:1; height:8px; accent-color:var(--accent); }
+
+  .play { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .panel { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px; }
+  .wide { grid-column:1 / -1; }
+  .seg { display:inline-flex; gap:4px; padding:4px; background:var(--bg2); border-radius:999px; }
+  .seg button { min-height:40px; padding:0 16px; border:0; border-radius:999px; background:none; color:var(--ink2); font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+  .seg button[aria-pressed="true"] { background:var(--surface); color:var(--ink); }
+  .price { font-size:56px; font-weight:800; letter-spacing:-.04em; margin:12px 0 0; }
+  .price small { font-size:15px; font-weight:500; color:var(--ink2); letter-spacing:0; }
+  .menu-wrap { position:relative; display:inline-block; margin-right:16px; }
+  .menu { position:absolute; top:calc(100% + 6px); left:0; z-index:5; min-width:180px; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:6px; }
+  .menu button { display:block; width:100%; min-height:40px; text-align:left; border:0; background:none; color:var(--ink); font:inherit; padding:0 12px; border-radius:9px; cursor:pointer; }
+  .menu button:hover { background:var(--bg2); }
+  .tooltip { position:relative; border-bottom:2px dotted var(--accent); cursor:help; }
+  .tooltip span { position:absolute; bottom:calc(100% + 10px); left:50%; transform:translateX(-50%); width:210px; background:var(--ink); color:var(--bg); font-size:13px; line-height:1.4; border-radius:10px; padding:9px 12px; opacity:0; pointer-events:none; transition:opacity .18s; }
+  .tooltip:hover span, .tooltip:focus span { opacity:1; }
+  .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .gallery button { padding:0; border:0; background:none; border-radius:14px; cursor:zoom-in; }
+  .gallery img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:14px; }
+  form.fields { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .field { display:flex; flex-direction:column; gap:6px; font-size:14px; font-weight:600; }
+  .field input, .field select { min-height:44px; padding:0 12px; font:inherit; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); }
+  .field input:user-invalid { border-color:#dc2626; }
+  .err { color:#dc2626; font-size:13px; font-weight:500; display:none; }
+  .field input:user-invalid + .err { display:block; }
+  details { border-bottom:1px solid var(--line); }
+  summary { min-height:56px; display:flex; align-items:center; justify-content:space-between; font-weight:600; cursor:pointer; }
+  summary::after { content:"+"; font-size:22px; color:var(--ink2); }
+  details[open] summary::after { content:"\2212"; }
+  details p { margin:0 0 18px; color:var(--ink2); }
+  .final { margin-top:96px; background:#111214; color:#f2f2ef; border-radius:28px; padding:64px 32px; text-align:center; }
+  .final p { color:#b4b5ba; }
+  .final .actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .final .btn.ghost { background:transparent; color:#f2f2ef; border-color:#4a4b52; }
+  dialog { border:1px solid var(--line); border-radius:18px; background:var(--surface); color:var(--ink); padding:16px; max-width:min(780px,92vw); }
+  dialog::backdrop { background:rgba(5,6,10,.7); }
+  dialog img { display:block; max-width:100%; border-radius:10px; margin-bottom:12px; }
+  .toast { position:fixed; left:50%; bottom:24px; z-index:20; transform:translate(-50%,16px); background:var(--ink); color:var(--bg); font-size:14px; font-weight:600; padding:10px 18px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
+  .toast.show { opacity:1; transform:translate(-50%,0); }
+  footer { text-align:center; color:var(--ink2); font-size:14px; padding:40px 24px 96px; }
+  @media (max-width:900px) { .band { background-image:linear-gradient(rgba(8,9,12,.82), rgba(8,9,12,.82)), url("https://picsum.photos/id/180/1000/1600"); } .hero, .play, .tools { grid-template-columns:1fr; } .links { display:none; } }
+  @media (max-width:560px) { .pair, form.fields, .gallery { grid-template-columns:1fr; } .top .btn.solid span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } section { padding-top:64px; } }
 </style>
 </head>
 <body>
-  <header>
-    <h1 id="hero-title">Your product, live and editable</h1>
-    <p>Turn CSSpect on and tinker with anything on this page.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="26" fill="#f6b26b"/><rect x="21" y="21" width="78" height="78" rx="18" fill="#ffe599"/><rect x="34" y="34" width="52" height="52" rx="12" fill="#93c47d"/><rect x="47" y="47" width="26" height="26" rx="6" fill="#4361ee"/></symbol>
+</svg>
+
+<nav class="top" aria-label="Main"><div class="wrap">
+  <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg>CSSpect</a>
+  <div class="links"><a href="#tools">Tools</a><a href="#playground">Playground</a><a href="#faq">Questions</a></div>
+  <button type="button" class="btn icon-btn" id="theme" aria-label="Switch light or dark theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg></button>
+  <button type="button" class="btn solid js-power" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.5 6.5a8 8 0 1 0 11 0"/></svg><span class="js-power-label">Turn CSSpect on</span></button>
+</div></nav>
+
+<main>
+  <div class="band">
+  <header class="hero wrap">
+    <div>
+      <div class="kicker"><b>Live demo</b> / nothing to install</div>
+      <h1>The build never quite matches the design.</h1>
+      <p class="lead">Find the drift by eye first. Then turn CSSpect on and measure it on this very page.</p>
+      <div class="actions">
+        <button type="button" class="btn solid js-power" aria-pressed="false"><span class="js-power-label">Turn CSSpect on</span></button>
+        <a class="btn" href="#tools">See what it does</a>
+      </div>
+      <p class="note">With CSSpect on, press <kbd>U</kbd> to use the page normally and <kbd>I</kbd> to inspect again.</p>
+    </div>
+    <div class="game">
+      <div class="game-head">
+        <span class="score" id="score" role="status">Spot the drift: 0 of 5</span>
+        <button type="button" class="btn" id="reveal">Show all</button>
+      </div>
+      <div class="pair">
+        <div>
+          <p class="tag">Design</p>
+          <div class="mock">
+            <span class="badge">New</span>
+            <p class="title">Upgrade to Pro</p>
+            <p class="copy">Unlimited projects and priority support for your whole team.</p>
+            <span class="gap"></span>
+            <span class="cta">Start free trial</span>
+          </div>
+        </div>
+        <div>
+          <p class="tag">Build: tap what changed</p>
+          <div class="mock" id="build">
+            <button type="button" class="badge" data-what="Badge colour" data-diff="blue → green" aria-label="Check the badge">New</button>
+            <button type="button" class="title" data-what="Title weight" data-diff="800 → 500" aria-label="Check the title">Upgrade to Pro</button>
+            <button type="button" class="copy" data-what="Text colour" data-diff="#4A4D55 → #A9ADB6" aria-label="Check the description">Unlimited projects and priority support for your whole team.</button>
+            <button type="button" class="gap" data-what="Space above button" data-diff="16px → 31px" aria-label="Check the space above the button"></button>
+            <button type="button" class="cta" data-what="Button radius" data-diff="10px → 3px" aria-label="Check the button">Start free trial</button>
+          </div>
+        </div>
+      </div>
+      <ul class="finds" id="finds" aria-label="Differences found"></ul>
+    </div>
   </header>
-  <img class="hero-img" id="hero-image" src="https://picsum.photos/id/1067/1600/560" alt="Workspace hero">
+  </div>
+
   <div class="wrap">
-    <div class="card">
-      <h2>Pricing that scales</h2>
-      <p id="price-copy">Start free. Upgrade when your team grows. Cancel anytime.</p>
-      <a href="#" class="cta" id="main-cta">Get started</a>
+  <section id="tools">
+    <div class="kicker"><b>01</b> / Try each tool</div>
+    <h2>Six checks, no code.</h2>
+    <p class="lead">Each one takes under a minute. Tick them off as you go.</p>
+    <div class="meter"><span id="done" role="status">0 of 6 done</span><progress id="progress" max="6" value="0" aria-label="Tools tried"></progress></div>
+    <div class="tools">
+      <article class="tool"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><h3>Inspect</h3><p>Hover the big headline. Read its size, weight and colour.</p><label><input type="checkbox">Done</label></article>
+      <article class="tool"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></span><h3>Edit</h3><p>Fix the grey text in the build card, then undo with <kbd>⌘Z</kbd> or <kbd>Ctrl Z</kbd>.</p><label><input type="checkbox">Done</label></article>
+      <article class="tool"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M20 5v14M7 12h10M10 9l-3 3 3 3M14 9l3 3-3 3"/></svg></span><h3>Measure</h3><p>Check the space above each button in the two cards.</p><label><input type="checkbox">Done</label></article>
+      <article class="tool"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><h3>Capture</h3><p>Screenshot the game, draw an arrow, copy it into a ticket.</p><label><input type="checkbox">Done</label></article>
+      <article class="tool"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v11H3zM17 9h4v11h-4zM7 20h4"/></svg></span><h3>Responsive</h3><p>Open responsive mode and see this page at phone width.</p><label><input type="checkbox">Done</label></article>
+      <article class="tool"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><h3>Page overview</h3><p>Count the colours and type sizes used on this page.</p><label><input type="checkbox">Done</label></article>
     </div>
-    <div class="card">
-      <h2>Gallery</h2>
-      <div class="gallery" id="gallery">
-        <figure><img src="https://picsum.photos/id/1015/600/400" alt="River and mountains"><figcaption>Landscape</figcaption></figure>
-        <figure><img src="https://picsum.photos/id/1025/600/400" alt="Pug portrait"><figcaption>Portrait</figcaption></figure>
-        <figure><img src="https://picsum.photos/id/1080/600/400" alt="Strawberries"><figcaption>Still life</figcaption></figure>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Featured</h2>
-      <div class="feature">
-        <img id="feature-img" src="https://picsum.photos/id/1043/300/300" alt="Featured photo">
-        <div>
-          <strong>Inspect · measure · edit</strong>
-          <p id="feature-copy" style="margin:6px 0 0;color:#6b7280">Select this image and open the Editor — an Image section appears so you can swap the source by URL or file.</p>
+  </section>
+
+  <section id="playground">
+    <div class="kicker"><b>02</b> / Playground</div>
+    <h2>Break something.</h2>
+    <p class="lead">Menus, tooltips, forms and photos to practise on. Nothing is sent anywhere.</p>
+    <div class="play">
+      <div class="panel">
+        <h3>Live pricing</h3>
+        <div class="seg" role="group" aria-label="Billing period">
+          <button type="button" data-bill="$15" aria-pressed="true">Monthly</button>
+          <button type="button" data-bill="$12" aria-pressed="false">Yearly</button>
         </div>
+        <p class="price"><span id="price">$15</span><small> per seat, made up</small></p>
       </div>
-    </div>
-    <div class="card">
-      <h2>Create your account</h2>
-      <p style="margin:0 0 18px;color:#6b7280">A real form to practice on: pick <strong>Inspect</strong> to read a field's styles, <strong>Spacing</strong> to measure the gaps, or the <strong>Editor</strong> / <strong>Edit text</strong> to change labels, colors, and sizes live.</p>
-      <form id="signup-form" onsubmit="return false" novalidate>
-        <div class="form-grid">
-          <div class="field">
-            <label for="fn">Full name <span class="req">*</span></label>
-            <input type="text" id="fn" name="fullname" placeholder="Alex Rivera" autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="em">Work email <span class="req">*</span></label>
-            <input type="email" id="em" name="email" placeholder="alex@company.com" autocomplete="email">
-          </div>
-          <div class="field">
-            <label for="plan">Plan</label>
-            <select id="plan" name="plan">
-              <option value="free">Free — $0/mo</option>
-              <option value="pro" selected>Pro — $12/mo</option>
-              <option value="team">Team — $29/mo</option>
-              <option value="enterprise">Enterprise — contact us</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="seats">Team size</label>
-            <input type="number" id="seats" name="seats" min="1" max="500" value="5">
-          </div>
-          <div class="field full">
-            <label>Primary role</label>
-            <div class="choice">
-              <label><input type="radio" name="role" value="design" checked> Designer</label>
-              <label><input type="radio" name="role" value="eng"> Engineer</label>
-              <label><input type="radio" name="role" value="pm"> Product</label>
-              <label><input type="radio" name="role" value="other"> Other</label>
-            </div>
-          </div>
-          <div class="field full">
-            <label for="msg">Anything we should know? <span class="hint">(optional)</span></label>
-            <textarea id="msg" name="message" placeholder="Tell us about your project…"></textarea>
-          </div>
-          <div class="field full switch-row">
-            <input type="checkbox" id="news" name="newsletter" checked>
-            <label for="news" style="font-weight:400">Email me product tips and release notes</label>
-          </div>
-          <div class="field full switch-row">
-            <input type="checkbox" id="terms" name="terms">
-            <label for="terms" style="font-weight:400">I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a> <span class="req">*</span></label>
-          </div>
-          <div class="field full form-actions">
-            <button type="submit" class="btn btn-primary" id="submit-btn">Create account</button>
-            <button type="reset" class="btn btn-ghost">Reset</button>
+      <div class="panel">
+        <h3>Things that disappear</h3>
+        <p class="note" style="margin-bottom:18px">Good practice for catching a moment before it closes.</p>
+        <div class="menu-wrap">
+          <button type="button" class="btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Actions <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="menu" id="menu" hidden>
+            <button type="button" data-toast="Duplicated">Duplicate</button>
+            <button type="button" data-toast="Renamed">Rename</button>
+            <button type="button" data-toast="Archived">Archive</button>
           </div>
         </div>
-      </form>
-    </div>
-    <div class="card">
-      <h2>Trusted by teams</h2>
-      <div class="row">
-        <span class="pill">Design</span>
-        <span class="pill">Engineering</span>
-        <span class="pill">Product</span>
+        Hover <span class="tooltip" tabindex="0">this term<span role="tooltip">Try to inspect me before I vanish.</span></span>
       </div>
-    </div>
-    <div class="card">
-      <h2>Meet the team</h2>
-      <div class="row" style="align-items:center">
-        <img class="avatar" src="https://picsum.photos/id/64/128/128" alt="Alex Rivera">
-        <div>
-          <strong>Alex Rivera</strong><br>
-          <span style="color:#6b7280">Head of Design</span>
+      <div class="panel wide">
+        <h3>Gallery</h3>
+        <div class="gallery">
+          <button type="button" aria-label="Enlarge the river photo"><img src="https://picsum.photos/id/1015/900/600" width="900" height="600" alt="River between mountains"></button>
+          <button type="button" aria-label="Enlarge the pug photo"><img src="https://picsum.photos/id/1025/900/600" width="900" height="600" alt="Pug wrapped in a blanket"></button>
+          <button type="button" aria-label="Enlarge the strawberry photo"><img src="https://picsum.photos/id/1080/900/600" width="900" height="600" alt="Fresh strawberries"></button>
         </div>
       </div>
+      <div class="panel wide">
+        <h3>Sign-up form</h3>
+        <form class="fields" id="signup">
+          <label class="field">Full name<input name="fullname" required autocomplete="off" placeholder="Alex Rivera"><span class="err">Enter your name.</span></label>
+          <label class="field">Work email<input type="email" name="email" required autocomplete="off" placeholder="alex@example.com"><span class="err">Enter an email like alex@example.com.</span></label>
+          <label class="field">Role<select name="role"><option>Designer</option><option>Product manager</option><option>Tester</option><option>Developer</option></select></label>
+          <label class="field">Team size<input type="number" name="seats" min="1" max="500" value="5"></label>
+          <div class="wide"><button class="btn solid">Create account</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="kicker"><b>03</b> / Questions</div>
+    <h2>Before you ask.</h2>
+    <details><summary>Does anything leave my browser?</summary><p>No. CSSpect needs no account and your edits stay in your browser until you export them.</p></details>
+    <details><summary>Do I need to know CSS?</summary><p>No. Click an element and you get controls with plain labels.</p></details>
+    <details><summary>Is this demo the same as the extension?</summary><p>It runs the same tool inside one page. The extension works on any site, and its screenshots are sharper.</p></details>
+  </section>
+
+  <div class="final">
+    <h2>Start checking.</h2>
+    <p>Free, no account. Coming soon to the Chrome Web Store.</p>
+    <div class="actions">
+      <a class="btn solid" href="mailto:csspectstudio@gmail.com?subject=CSSpect%20early%20access">Request early access</a>
+      <a class="btn ghost" href="index.html">Read more</a>
     </div>
   </div>
-  <footer>CSSpect demo · edits stay in your browser until you export them</footer>
+  </div>
+</main>
 
-  <!-- Load the tool. In real use you'd paste it as a bookmarklet or console snippet. -->
-  <script>
+<dialog id="lightbox"><img alt=""><form method="dialog"><button class="btn">Close</button></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<footer>CSSpect live demo · <a href="HELP.html">User guide</a> · <a href="PRIVACY-POLICY.html">Privacy</a></footer>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  let timer;
+  const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(timer); timer = setTimeout(() => t.classList.remove("show"), 1800); };
+  const root = document.documentElement;
+  if (matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark";
+  $("#theme").onclick = () => (root.dataset.theme = root.dataset.theme === "dark" ? "" : "dark");
+
+  const spots = $$("#build button");
+  const find = (b) => {
+    if (b.classList.contains("found")) return;
+    b.classList.add("found");
+    const li = document.createElement("li"), what = document.createElement("span"), diff = document.createElement("span");
+    what.textContent = b.dataset.what; diff.textContent = b.dataset.diff; diff.className = "mono";
+    li.append(what, diff); $("#finds").append(li);
+    const n = $$("#build .found").length;
+    $("#score").textContent = n === spots.length ? "All 5 found. Good eye." : "Spot the drift: " + n + " of " + spots.length;
+  };
+  spots.forEach((b) => (b.onclick = () => find(b)));
+  $("#reveal").onclick = () => spots.forEach(find);
+
+  $$(".tool input").forEach((c) => (c.onchange = () => { const n = $$(".tool input:checked").length; $("#progress").value = n; $("#done").textContent = n + " of 6 done"; if (n === 6) toast("All six done. Nice work!"); }));
+  $$("[data-bill]").forEach((b) => (b.onclick = () => { $$("[data-bill]").forEach((x) => x.setAttribute("aria-pressed", x === b)); $("#price").textContent = b.dataset.bill; }));
+  const menu = $("#menu"), menuBtn = $("#menu-btn");
+  const setMenu = (open) => { menu.hidden = !open; menuBtn.setAttribute("aria-expanded", open); };
+  menuBtn.onclick = () => setMenu(menu.hidden);
+  $(".menu-wrap").addEventListener("mouseleave", () => setMenu(false));
+  $(".menu-wrap").addEventListener("keydown", (e) => { if (e.key === "Escape") { setMenu(false); menuBtn.focus(); } });
+  $$("[data-toast]").forEach((b) => (b.onclick = () => { setMenu(false); toast(b.dataset.toast); }));
+  $$(".gallery button").forEach((b) => (b.onclick = () => { const i = b.querySelector("img"), big = $("#lightbox img"); big.src = i.src; big.alt = i.alt; $("#lightbox").showModal(); }));
+  $("#signup").onsubmit = (e) => { e.preventDefault(); toast("Account created (not really)"); e.target.reset(); };
+})();
+</script>
+
+<!-- CSSpect itself -->
+<script>
 /* ============================================================================
  * CSSpect — an injectable, in-browser design tinker tool.
  *
@@ -329,8 +473,20 @@
   }
 
   // --- color / contrast / role helpers (used by Accessibility + Hue tools) ---
+  // oklch()/lab()/color() numbers aren't 0-255 channels, so let the browser paint the colour and read it back.
+  const MODERN_COLOR = /\b(?:oklch|oklab|lab|lch|color)\([^)]*\)/i;
+  let swatch = null;
+  function paintedRGB(css) {
+    swatch = swatch || document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    if (!swatch) return null;
+    swatch.clearRect(0, 0, 1, 1); swatch.fillStyle = css; swatch.fillRect(0, 0, 1, 1);
+    const d = swatch.getImageData(0, 0, 1, 1).data;
+    return { r: d[0], g: d[1], b: d[2], a: Math.round((d[3] / 255) * 100) / 100 };
+  }
   function parseRGB(str) {
     if (!str) return null;
+    const modern = str.match(MODERN_COLOR);
+    if (modern) return paintedRGB(modern[0]);
     const m = str.match(/\d+(\.\d+)?/g);
     if (!m) return null;
     return { r: +m[0], g: +m[1], b: +m[2], a: m[3] !== undefined ? +m[3] : 1 };
@@ -386,6 +542,7 @@
     const low = str.toLowerCase();
     if (low === "transparent") return { r: 0, g: 0, b: 0, a: 0 };
     if (NAMED[low]) str = NAMED[low];
+    if (MODERN_COLOR.test(low)) return parseRGB(low);
     if (str[0] === "#") { let h = str.slice(1); if (h.length === 3 || h.length === 4) h = h.split("").map((x) => x + x).join(""); const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16), a = h.length >= 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1; return [r, g, b].some(isNaN) ? null : { r, g, b, a }; }
     let m;
     if ((m = low.match(/^rgba?\(([^)]+)\)/))) { const p = m[1].split(",").map((s) => parseFloat(s)); return { r: p[0] | 0, g: p[1] | 0, b: p[2] | 0, a: p[3] === undefined ? 1 : p[3] }; }
@@ -915,22 +1072,11 @@
     .shot-preview .sp-zbtn svg { width: 15px; height: 15px; }
     .shot-preview .sp-zbtn.sp-zoomval { min-width: 44px; }
     .shot-preview .sp-stage img { display: block; width: 100%; max-height: 300px; object-fit: contain; }
-    .shot-preview.sp-big .sp-stage img { max-height: min(74vh, 760px); }
+    .shot-preview.sp-big .sp-stage img { max-height: min(calc(100vh - 220px), 760px); }
     .shot-preview .sp-annot { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
     .shot-preview .sp-annot.tool-none { cursor: default; }
     .shot-preview .sp-textin { position: absolute; z-index: 2; font-family: var(--font-sans); font-weight: 600; border: 1px dashed var(--brand); background: rgba(255,255,255,.9); color: #111; padding: 1px 3px; border-radius: 3px; outline: none; min-width: 40px; }
     .shot-preview > img { display: block; width: 100%; max-height: 200px; object-fit: contain; border-radius: var(--radius-md); background: var(--field); }
-    /* Downloadable images/icons found inside the captured element. */
-    .shot-preview .sp-assets { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
-    .shot-preview .sp-assets-h { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); margin: 0 2px 6px; }
-    .shot-preview .sp-assets-list { display: flex; flex-direction: column; gap: 4px; max-height: 132px; overflow: auto; }
-    .shot-preview .sp-asset { display: flex; align-items: center; gap: 8px; width: 100%; appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: var(--radius-md); padding: 5px 8px; font: inherit; font-size: 12px; cursor: pointer; text-align: left; }
-    .shot-preview .sp-asset:hover { background: var(--field); }
-    .shot-preview .sp-asset-th { width: 22px; height: 22px; flex: 0 0 auto; object-fit: contain; border-radius: 4px; background: var(--field); }
-    .shot-preview .sp-asset-n { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .shot-preview .sp-asset-dl { flex: 0 0 auto; color: var(--ink-soft); display: grid; place-items: center; }
-    .shot-preview .sp-asset-dl svg { width: 14px; height: 14px; }
-    .shot-preview .sp-asset:hover .sp-asset-dl { color: var(--brand); }
     .shot-preview .sp-acts { display: flex; gap: 8px; margin-top: 10px; }
     .shot-preview .sp-btn { flex: 1; appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: var(--radius-md); padding: 7px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .shot-preview .sp-btn:hover { background: var(--field); }
@@ -3107,7 +3253,7 @@
         // the extension capture is unavailable or the element isn't fully in view.
         if (node && node.nodeType === 1 && node !== document.body && !(opts && (opts.fullElement || opts.width)) && !IS_PREVIEW) {
           try {
-            node.scrollIntoView({ block: "nearest", inline: "nearest" });
+            node.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
             await new Promise((r) => setTimeout(r, 60));
             const g = await this._grabViewport();
             const r = node.getBoundingClientRect();
@@ -3118,7 +3264,7 @@
               this._present(this._stampProvenance(cv), State.selected);
               return;
             }
-          } catch (e) { /* fall back to html2canvas */ }
+          } catch (e) { console.warn("CSSpect: native capture unavailable, redrawing the page instead —", e && e.message); }
         }
         // Full page / tall element: scroll + stitch the real browser paint (exact fonts,
         // images, buttons). html2canvas below is only the fallback (standalone HTML).
@@ -3132,7 +3278,7 @@
             return;
           } catch (e) { /* no native capture — html2canvas below */ }
         }
-        const canvas = await this._run(() => window.html2canvas(node, Object.assign({ backgroundColor: "#ffffff", useCORS: true, scale: 2, logging: false, ignoreElements: this._ignore, onclone: (doc) => this._sanitizeColors(doc) }, opts || {})));
+        const canvas = await this._run(() => window.html2canvas(node, Object.assign({ backgroundColor: effectiveBg(node), useCORS: true, scale: 2, logging: false, ignoreElements: this._ignore, onclone: (doc) => this._sanitizeColors(doc) }, opts || {})));
         // Provenance: every shot gets a footer band (URL · viewport @2x · time) so a
         // capture pasted into a ticket weeks later is still reproducible (Turn 7).
         const stamped = this._stampProvenance(canvas, opts && opts.fullElement);
@@ -3239,7 +3385,8 @@
       let cv, ctx, k, lastShot = 0, y = top;
       try {
         for (let i = 0; i < 60 && y < top + height; i++) {
-          window.scrollTo(sx, y);
+          // "instant": on pages with scroll-behavior:smooth we would photograph the page mid-scroll
+          window.scrollTo({ left: sx, top: y, behavior: "instant" });
           await pause(Math.max(120, 600 - (Date.now() - lastShot))); // captureVisibleTab allows ~2 calls/s
           lastShot = Date.now();
           const g = await this._grabViewport();
@@ -3257,7 +3404,7 @@
       } finally {
         hidden.forEach(([el, v]) => { el.style.visibility = v; });
         host.style.visibility = vis;
-        window.scrollTo(sx, sy);
+        window.scrollTo({ left: sx, top: sy, behavior: "instant" });
       }
       if (!cv) throw new Error("no-capture");
       return cv;
@@ -3322,51 +3469,22 @@
         im.src = url;
       });
     },
-    // Collect downloadable images/icons inside the captured element (self + kids):
-    // <img>, inline <svg> (serialized), and CSS background-image url()s. Absolute, deduped.
-    _collectImages(el) {
-      if (!el || el.nodeType !== 1) return [];
-      const out = [], seen = new Set(), base = location.href;
-      const abs = (u) => { try { return new URL(u, base).href; } catch (e) { return u; } };
-      const nameFor = (u) => { try { const p = new URL(u, base).pathname.split("/").pop(); return decodeURIComponent(p || "").slice(0, 44) || null; } catch (e) { return null; } };
-      const push = (url, label, thumb) => { if (!url || seen.has(url) || out.length >= 12) return; seen.add(url); out.push({ url: url, label: label || "image", thumb: thumb || url }); };
-      const nodes = [el].concat(Array.prototype.slice.call(el.querySelectorAll("*")));
-      for (const n of nodes) {
-        if (isToolUI(n)) continue;
-        const tag = n.tagName ? n.tagName.toLowerCase() : "";
-        if (tag === "img") { const u = n.currentSrc || n.getAttribute("src"); if (u) { const a = abs(u); push(a, n.getAttribute("alt") || nameFor(a) || "image", a); } }
-        else if (tag === "svg") { try { const s = new XMLSerializer().serializeToString(n); const u = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s); push(u, (n.getAttribute("aria-label") || "icon") + ".svg", u); } catch (e) {} }
-        try {
-          const bg = getComputedStyle(n).backgroundImage;
-          if (bg && bg !== "none") { const re = /url\((['"]?)(.*?)\1\)/g; let m; while ((m = re.exec(bg))) { const raw = m[2]; if (raw && !/^data:image\/svg/.test(raw)) { const a = abs(raw); push(a, nameFor(a) || "background", a); } } }
-        } catch (e) {}
-      }
-      return out;
-    },
     // Preview persists until acted on: Copy (primary) · Save · Esc discards.
     // A timer NEVER commits a file (Turn 7 7a).
-    _present(canvas, sel, images) {
+    _present(canvas, sel) {
       const w = Math.round(canvas.width / 2), h = Math.round(canvas.height / 2);
       const label = sel ? describe(sel) : "Page";
       const src = canvas.toDataURL("image/png");
-      images = images || this._collectImages(sel);
       // Inside the responsive-preview iframe the popover must live OUTSIDE the frame
       // (like the editor/overlay) — hand it to the OUTER instance via postMessage.
-      if (IS_PREVIEW) { try { window.parent.postMessage({ __csspect: 1, shot: { src: src, w: w, h: h, label: label, images: images } }, PM_ORIGIN); } catch (e) {} return; }
-      this._renderPreview({ src: src, w: w, h: h, label: label, images: images, blob: () => new Promise((res) => canvas.toBlob(res, "image/png")) });
+      if (IS_PREVIEW) { try { window.parent.postMessage({ __csspect: 1, shot: { src: src, w: w, h: h, label: label } }, PM_ORIGIN); } catch (e) {} return; }
+      this._renderPreview({ src: src, w: w, h: h, label: label, blob: () => new Promise((res) => canvas.toBlob(res, "image/png")) });
     },
     // Build the capture popover from a source (dataURL) + async blob getter, so it
     // works both locally (canvas) and remotely (relayed from the preview iframe).
     _renderPreview(o) {
       if (this._prev) { this._prev.remove(); this._prev = null; }
       const prev = document.createElement("div"); prev.className = "shot-preview sp-big"; // opens wide by default — roomy canvas to annotate; the header button shrinks it
-      const imgs = o.images || [];
-      let assets = "";
-      if (imgs.length) {
-        assets = '<div class="sp-assets"><div class="sp-assets-h">' + imgs.length + ' image' + (imgs.length > 1 ? "s" : "") + ' / icon' + (imgs.length > 1 ? "s" : "") + '</div><div class="sp-assets-list">'
-          + imgs.map((a, i) => '<button class="sp-asset" data-asset="' + i + '" title="Download ' + esc(a.label) + '"><img class="sp-asset-th" src="' + esc(a.thumb) + '" alt=""><span class="sp-asset-n">' + esc(a.label) + '</span><span class="sp-asset-dl">' + ICON.download + '</span></button>').join("")
-          + '</div></div>';
-      }
       // annotation tool icons
       const TIC = {
         arrow: svg('<path d="M5 19L19 5"/><path d="M11 5h8v8"/>'),
@@ -3385,7 +3503,6 @@
           '<button class="sp-tbtn" data-annot="clear" title="Clear all annotations">' + ICON.eraser + '</button></div>' +
         '<div class="sp-stagewrap"><div class="sp-stage"><div class="sp-zoomwrap"><img alt="Screenshot preview"><canvas class="sp-annot tool-none"></canvas></div></div>' +
           '<div class="sp-zoombar"><button class="sp-zbtn" data-annot="zoomout" title="Zoom out (⌘-scroll)" aria-label="Zoom out">' + ICON.zoomout + '</button><button class="sp-zbtn sp-zoomval" data-annot="zoomreset" title="Reset zoom">100%</button><button class="sp-zbtn" data-annot="zoomin" title="Zoom in (⌘-scroll)" aria-label="Zoom in">' + ICON.zoomin + '</button></div></div>' +
-        assets +
         '<div class="sp-acts">' +
           '<button class="sp-btn primary" data-sp="copy">Copy <span class="sp-k">⌘C</span></button>' +
           '<button class="sp-btn" data-sp="save">Save <span class="sp-k">⌘S</span></button>' +
@@ -3493,7 +3610,8 @@
       const doSave = async () => { this._download(await exportBlob()); showToast("Saved " + this._filename()); dismiss(); };
       const onKeyLocal = (e) => {
         // While typing a text annotation, let the input own its keys (Enter/Esc handled there).
-        if (e.target && e.target.classList && e.target.classList.contains("sp-textin")) return;
+        const from = e.composedPath()[0]; // e.target is retargeted to the shadow host here
+        if (from.classList && from.classList.contains("sp-textin")) return;
         const meta = e.metaKey || e.ctrlKey;
         if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); dismiss(); }
         else if (meta && e.shiftKey && (e.key === "z" || e.key === "Z")) { e.preventDefault(); e.stopPropagation(); doRedo(); }
@@ -3511,7 +3629,6 @@
         expandBtn.setAttribute("aria-label", big ? "Shrink" : "Expand");
         raf(redraw); // resize the annotation canvas to the new image size
       });
-      prev.querySelectorAll(".sp-asset").forEach((btn) => btn.addEventListener("click", () => { const a = imgs[+btn.dataset.asset]; if (a) this._grab(a.url, a.label); }));
       prev.querySelector(".sp-tools").addEventListener("click", (e) => {
         const b = e.target.closest("[data-annot]"); if (!b) return;
         const a = b.dataset.annot;
@@ -3547,7 +3664,7 @@
       }
       // Bring the element fully into view first so the native viewport capture (below)
       // has real pixels for it, and so the rect we measure is the one we grab.
-      try { el.scrollIntoView({ block: "nearest", inline: "nearest" }); await new Promise((r) => setTimeout(r, 60)); } catch (e) {}
+      try { el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" }); await new Promise((r) => setTimeout(r, 60)); } catch (e) {}
       try {
         const S = 2;
         const FSANS = "'Space Grotesk', ui-sans-serif, system-ui";
@@ -3607,13 +3724,12 @@
               ctx.restore();
               drew = true;
             }
-          } catch (e) { /* no native capture — fall back to html2canvas */ }
+          } catch (e) { console.warn("CSSpect: native capture unavailable, redrawing the page instead —", e && e.message); }
         }
         if (!drew) {
-          const bodyRect = document.body.getBoundingClientRect();
           const base = await this._run(() => window.html2canvas(document.body, {
-            x: regL - bodyRect.left, y: regT - bodyRect.top,
-            width: W, height: H, backgroundColor: "#ffffff", scale: S, useCORS: true, logging: false,
+            x: regL + scrollX, y: regT + scrollY,
+            width: W, height: H, backgroundColor: effectiveBg(document.body), scale: S, useCORS: true, logging: false,
             ignoreElements: this._ignore, onclone: (doc) => this._sanitizeColors(doc),
             scrollX: 0, scrollY: 0,
             windowWidth: document.documentElement.scrollWidth, windowHeight: document.documentElement.scrollHeight,
@@ -6332,6 +6448,8 @@
     // Inline text edit in progress → the element's own handler owns every key
     // (Enter commits, Esc reverts). Don't let the global keymap steal Esc/blur.
     if (State.editingText) return;
+    // Capture window open: its own listener owns Esc and ⌘Z/C/S (this window listener runs first).
+    if (Screenshot._prev && (e.key === "Escape" || ((e.metaKey || e.ctrlKey) && !e.altKey && /^[zcs]$/i.test(e.key)))) return;
     // Preview (interact-with-page) mode: keys belong to the page so you can type to
     // filter an open menu; Esc or I returns to Inspect. I is ignored while a field is
     // focused (so typing "i" into that field still works).
@@ -6931,7 +7049,7 @@
       // capture popover relayed from the preview iframe -> render it OUTSIDE the
       // frame (beside the editor) so it isn't trapped inside the responsive iframe.
       if (d.shot && typeof d.shot.src === "string") {
-        Screenshot._renderPreview({ src: d.shot.src, w: d.shot.w, h: d.shot.h, label: d.shot.label, images: d.shot.images || [], blob: () => fetch(d.shot.src).then((r) => r.blob()) });
+        Screenshot._renderPreview({ src: d.shot.src, w: d.shot.w, h: d.shot.h, label: d.shot.label, blob: () => fetch(d.shot.src).then((r) => r.blob()) });
         return;
       }
       // inline text edit committed in the preview iframe -> record it on THIS (outer)
@@ -6978,6 +7096,25 @@
   }
 })();
 
+</script>
+<script>
+/* Demo page only: start with the tool off, so visitors see the page first and choose when to turn it on. */
+(function () {
+  const api = window.__csspect, host = document.getElementById("csspect-host");
+  if (!api || !host) return;
+  api.disable();
+  const sync = () => document.querySelectorAll(".js-power").forEach((b) => {
+    b.setAttribute("aria-pressed", api.active);
+    b.querySelector(".js-power-label").textContent = api.active ? "Turn CSSpect off" : "Turn CSSpect on";
+  });
+  // Window capture runs before the tool's own click handling, so this button still works while inspecting.
+  window.addEventListener("click", (e) => {
+    if (!e.target.closest || !e.target.closest(".js-power")) return;
+    e.preventDefault(); e.stopImmediatePropagation(); api.toggle(); sync();
+  }, true);
+  new MutationObserver(sync).observe(host, { attributes: true, attributeFilter: ["style"] }); // the tool's own close button
+  sync();
+})();
 </script>
 </body>
 </html>
