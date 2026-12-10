@@ -48,6 +48,7 @@
   .brand svg { width:28px; height:28px; }
   .links a { color:var(--ink2); text-decoration:none; font-size:14px; font-weight:600; margin-left:22px; }
   .links a:hover { color:var(--ink); }
+  .brand, .links a { display:inline-flex; align-items:center; min-height:44px; }
   .icon-btn { width:44px; padding:0; }
   svg.i { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
 
@@ -3170,6 +3171,7 @@
     // clone time prevents the fetch — and the error — entirely.
     _ignore(el) {
       try {
+        if (el.id === "csspect-host") return true; // html2canvas flattens its shadow styles into the clone, restyling the page
         const t = el.tagName;
         if (t === "SCRIPT" || t === "NOSCRIPT") return true;
         if (t === "LINK") {
@@ -7101,7 +7103,7 @@
 /* Demo page only: start with the tool off, so visitors see the page first and choose when to turn it on. */
 (function () {
   const api = window.__csspect, host = document.getElementById("csspect-host");
-  if (!api || !host) return;
+  if (!api || !host || window.name === "cs-preview") return; // inside the responsive preview the tool must stay on
   api.disable();
   const sync = () => document.querySelectorAll(".js-power").forEach((b) => {
     b.setAttribute("aria-pressed", api.active);
