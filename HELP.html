@@ -87,6 +87,7 @@
   table.keys{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
   table.keys td{padding:8px 10px;border-bottom:1px solid var(--line)}
   table.keys td:first-child{width:130px;white-space:nowrap}
+  #install table.keys td:first-child{white-space:normal;vertical-align:top;font-weight:600}
   table.keys tr:last-child td{border-bottom:0}
 
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
@@ -137,6 +138,7 @@
     <b>Start here</b>
     <a href="#what">What is CSSpect?</a>
     <a href="#new">What&rsquo;s in 1.0</a>
+    <a href="#install">Install</a>
     <a href="#start">Getting started</a>
     <a href="#toolbar">The toolbar tour</a>
     <b>Look &amp; measure</b>
@@ -198,6 +200,28 @@
     <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg></div><div><h4>Page overview</h4><p>Every colour, spacing step, type size and effect on the page — and where each is used. See <a href="#overview">Page overview</a>.</p></div></div>
     <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><path d="M5 19L19 5"/><path d="M10 5h9v9"/></svg></div><div><h4>Mark up screenshots</h4><p>Arrows, boxes, notes, highlights and blur on any capture, with zoom and undo. See <a href="#capture">Capture &amp; annotate</a>.</p></div></div>
     <div class="feat"><div class="fic"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="12" height="9" rx="1"/><rect x="16" y="7.5" width="5.5" height="11" rx="1"/></svg></div><div><h4>Responsive that just works</h4><p>Edit, undo and redo inside the responsive preview exactly like on the normal page — even on apps like SharePoint.</p></div></div>
+  </section>
+
+  <section id="install">
+    <h2><span class="n">↓</span> Install CSSpect</h2>
+    <p class="lead">Until the Chrome Web Store listing is ready, you add CSSpect by hand. It takes about 2 minutes in Chrome, Edge, Brave or Arc.</p>
+    <ol class="steps">
+      <li><a href="https://github.com/csspect/csspect.github.io/releases/latest/download/CSSpect-extension.zip"><b>Download CSSpect (.zip)</b></a>.</li>
+      <li><b>Unzip it first.</b> Double-click the file to get a <b>CSSpect-extension</b> folder. Dragging the .zip into Chrome can fail.</li>
+      <li><b>Move the folder somewhere permanent</b>, such as Documents. If you delete or move it later, CSSpect stops working.</li>
+      <li>Type <kbd>chrome://extensions</kbd> in the address bar and turn on <b>Developer mode</b> (top right).</li>
+      <li>Click <b>Load unpacked</b> and choose the <b>CSSpect-extension</b> folder.</li>
+      <li>Click the puzzle icon by the address bar and pin <b>CSSpect</b>. Refresh any page that was already open.</li>
+    </ol>
+    <h3>Update to a new version</h3>
+    <p>Download and unzip the new file, replace the old folder (same name, same place), then click the round arrow on the CSSpect card in <kbd>chrome://extensions</kbd>.</p>
+    <h3>If something goes wrong</h3>
+    <table class="keys">
+      <tr><td>Could not unzip</td><td>Unzip the file yourself, then use <b>Load unpacked</b>.</td></tr>
+      <tr><td>Manifest missing</td><td>Choose the folder that has <b>manifest.json</b> inside.</td></tr>
+      <tr><td>Two CSSpect icons</td><td>Turn off or remove the older copy.</td></tr>
+      <tr><td>Loading blocked</td><td>Your organisation may control this browser. Ask your IT team, or use a personal Chrome profile.</td></tr>
+    </table>
   </section>
 
   <section id="start">
