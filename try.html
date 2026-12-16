@@ -591,8 +591,12 @@
       el.style.setProperty(prop, value);
       rec.styles[prop] = value;
       if (!opts.silent) {
-        this.history.push({ selector: sel, el, prop, prev, prevInline, next: value, kind: "style" });
-        this.future.length = 0;
+        // Responsive preview: the outer instance owns the only undo timeline, so hand the edit up.
+        if (IS_PREVIEW) relayGesture(el, [{ p: prop, prev: prevInline, next: value, was: rec.orig[prop] }]);
+        else {
+          this.history.push({ selector: sel, el, prop, prev, prevInline, next: value, kind: "style" });
+          this.future.length = 0;
+        }
         Bus.emit("edit", { el, prop, from: rec.orig[prop], to: value });
       }
       Bus.emit("change");
@@ -620,6 +624,7 @@
     },
 
     undo() {
+      if (IS_PREVIEW) return relayHistory("undo");
       const h = this.history.pop();
       if (!h) return;
       if (h.kind === "style") {
@@ -653,6 +658,7 @@
     },
 
     redo() {
+      if (IS_PREVIEW) return relayHistory("redo");
       const h = this.future.pop();
       if (!h) return;
       if (h.pruned && !this.changes[h.selector]) this.changes[h.selector] = h.pruned;
@@ -4801,6 +4807,10 @@
     try { window.parent.postMessage({ __csspect: 1, sel: el ? cssPath(el) : "", tool: State.tool }, PM_ORIGIN); } catch (e) {}
   }
 
+  function relayHistory(act) {
+    try { window.parent.postMessage({ __csspect: 1, act: act }, PM_ORIGIN); } catch (e) {}
+  }
+
   // (responsive) A drag committed in the framed instance — hand it to the outer so
   // there's a single undo/redo timeline for the whole session.
   function relayGesture(el, changes) {
@@ -6399,9 +6409,6 @@
     // Undo / redo
     if (meta && e.key.toLowerCase() === "z") {
       e.preventDefault();
-      // Responsive: edits are recorded on the OUTER instance's ChangeEngine. From
-      // inside the preview iframe, relay history keys up so undo/redo hit that timeline.
-      if (IS_PREVIEW) { try { window.parent.postMessage({ __csspect: 1, act: e.shiftKey ? "redo" : "undo" }, PM_ORIGIN); } catch (e2) {} return; }
       e.shiftKey ? ChangeEngine.redo() : ChangeEngine.undo(); drawSelection(); syncStylePanel(); return;
     }
     // Hide toolbar (cmd+/ or cmd+.)
@@ -6945,6 +6952,8 @@
         if (!gel) return;
         for (const c of d.gesture.changes) { if (c.next) gel.style.setProperty(c.p, c.next); else gel.style.removeProperty(c.p); }
         const rec = ChangeEngine._rec(gel).rec;
+        rec.orig = rec.orig || {};
+        for (const c of d.gesture.changes) if (c.was !== undefined && !(c.p in rec.orig)) rec.orig[c.p] = c.was;
         for (const c of d.gesture.changes) { if (c.next) rec.styles[c.p] = c.next; else delete rec.styles[c.p]; }
         ChangeEngine.history.push({ kind: "gesture", el: gel, selector: stableSelector(gel), changes: d.gesture.changes });
         ChangeEngine.future.length = 0;

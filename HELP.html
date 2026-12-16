@@ -46,6 +46,8 @@
   header.top h1{font-size:30px;font-weight:650}
   header.top p{margin:4px 0 0;color:var(--ink-soft);font-size:15px}
 
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
   nav.toc{position:sticky;top:80px;align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14px;max-height:calc(100vh - 100px);overflow:auto}
   nav.toc b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-faint);margin:14px 6px 6px}
   nav.toc b:first-child{margin-top:0}
