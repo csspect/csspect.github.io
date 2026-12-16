@@ -119,7 +119,7 @@
     <div>
       <div class="kicker"><b>Live demo</b> / nothing to install</div>
       <h1>The build never quite matches the design.</h1>
-      <p class="lead">CSSpect shows you what changed, right on the page. It is on now: spot the differences, then click the build to check.</p>
+      <p class="lead">CSSpect shows you what changed, right on the page. Spot the differences, then click the build with CSSpect on to check.</p>
       <div class="actions">
         <button type="button" class="btn solid js-power" aria-pressed="false"><span class="js-power-label">Turn CSSpect on</span></button>
         <a class="btn" href="#download">Download free</a>
@@ -161,7 +161,7 @@
   <div class="wrap">
   <section id="steps">
     <h2>Try it in 3 steps.</h2>
-    <p class="lead">CSSpect is already on. Close the welcome screen, then:</p>
+    <p class="lead">With CSSpect on (the blue button):</p>
     <ol class="steps">
       <li class="step"><b>1 · CLICK</b><h3>Click anything</h3><p>Click the grey text in the game card. You see its colour, size and spacing.</p></li>
       <li class="step"><b>2 · CHANGE</b><h3>Fix it</h3><p>Pick a darker colour and watch the page update. Undo with <kbd>⌘Z</kbd> or <kbd>Ctrl Z</kbd>.</p></li>
@@ -7002,11 +7002,13 @@
 
 </script>
 <script>
-/* Demo page only: start with the tool on and the welcome screen showing, on every visit. */
+/* Demo page only: start with the tool on and the welcome screen showing; off on phones, where its panels cover the page. */
 (function () {
   const api = window.__csspect, host = document.getElementById("csspect-host");
   if (!api || !host || window.name === "cs-preview") return; // inside the responsive preview the tool must stay on
-  host.shadowRoot.querySelector('[data-role="show-welcome"]').click(); // the tool itself shows it only on a first visit
+  const phone = matchMedia("(max-width: 700px)").matches;
+  if (phone) api.disable();
+  else host.shadowRoot.querySelector('[data-role="show-welcome"]').click(); // the tool itself shows it only on a first visit
   const sync = () => {
    document.documentElement.classList.toggle("cs-on", api.active);
    document.querySelectorAll(".js-power").forEach((b) => {
