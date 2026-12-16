@@ -83,68 +83,30 @@
   .mock button.found { outline:2px dashed #d9480f; outline-offset:2px; }
   .finds { list-style:none; margin:14px 0 0; padding:0; font-size:13px; min-height:24px; }
   .finds li { display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-top:1px solid var(--line); }
-
-  .tools { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  .tool { display:flex; flex-direction:column; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px; }
-  .tool p { margin:0; color:var(--ink2); font-size:15px; }
-  .tool .ic { width:44px; height:44px; border-radius:12px; background:var(--bg2); display:grid; place-items:center; color:var(--accent); }
-  .tool label { margin-top:auto; display:flex; align-items:center; gap:10px; min-height:44px; font-size:14px; font-weight:600; cursor:pointer; border-top:1px solid var(--line); padding-top:8px; }
-  .tool input { width:18px; height:18px; accent-color:var(--ok); }
-  .tool:has(input:checked) { border-color:var(--ok); }
-  .meter { display:flex; align-items:center; gap:14px; margin-bottom:20px; font-size:14px; font-weight:600; }
-  progress { flex:1; height:8px; accent-color:var(--accent); }
-
-  .play { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  .panel { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px; }
-  .wide { grid-column:1 / -1; }
-  .seg { display:inline-flex; gap:4px; padding:4px; background:var(--bg2); border-radius:999px; }
-  .seg button { min-height:40px; padding:0 16px; border:0; border-radius:999px; background:none; color:var(--ink2); font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; }
-  .seg button[aria-pressed="true"] { background:var(--surface); color:var(--ink); }
-  .price { font-size:56px; font-weight:800; letter-spacing:-.04em; margin:12px 0 0; }
-  .price small { font-size:15px; font-weight:500; color:var(--ink2); letter-spacing:0; }
-  .menu-wrap { position:relative; display:inline-block; margin-right:16px; }
-  .menu { position:absolute; top:calc(100% + 6px); left:0; z-index:5; min-width:180px; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:6px; }
-  .menu button { display:block; width:100%; min-height:40px; text-align:left; border:0; background:none; color:var(--ink); font:inherit; padding:0 12px; border-radius:9px; cursor:pointer; }
-  .menu button:hover { background:var(--bg2); }
-  .tooltip { position:relative; border-bottom:2px dotted var(--accent); cursor:help; }
-  .tooltip span { position:absolute; bottom:calc(100% + 10px); left:50%; transform:translateX(-50%); width:210px; background:var(--ink); color:var(--bg); font-size:13px; line-height:1.4; border-radius:10px; padding:9px 12px; opacity:0; pointer-events:none; transition:opacity .18s; }
-  .tooltip:hover span, .tooltip:focus span { opacity:1; }
-  .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-  .gallery button { padding:0; border:0; background:none; border-radius:14px; cursor:zoom-in; }
-  .gallery img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:14px; }
-  form.fields { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  .field { display:flex; flex-direction:column; gap:6px; font-size:14px; font-weight:600; }
-  .field input, .field select { min-height:44px; padding:0 12px; font:inherit; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); }
-  .field input:user-invalid { border-color:#dc2626; }
-  .err { color:#dc2626; font-size:13px; font-weight:500; display:none; }
-  .field input:user-invalid + .err { display:block; }
   details { border-bottom:1px solid var(--line); }
   summary { min-height:56px; display:flex; align-items:center; justify-content:space-between; font-weight:600; cursor:pointer; }
   summary::after { content:"+"; font-size:22px; color:var(--ink2); }
   details[open] summary::after { content:"\2212"; }
   details p { margin:0 0 18px; color:var(--ink2); }
-  .final { margin-top:96px; background:#111214; color:#f2f2ef; border-radius:28px; padding:64px 32px; text-align:center; }
-  .final p { color:#b4b5ba; }
-  .final .actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-  .final .btn.ghost { background:transparent; color:#f2f2ef; border-color:#4a4b52; }
-  dialog { border:1px solid var(--line); border-radius:18px; background:var(--surface); color:var(--ink); padding:16px; max-width:min(780px,92vw); }
-  dialog::backdrop { background:rgba(5,6,10,.7); }
-  dialog img { display:block; max-width:100%; border-radius:10px; margin-bottom:12px; }
-  .toast { position:fixed; left:50%; bottom:24px; z-index:20; transform:translate(-50%,16px); background:var(--ink); color:var(--bg); font-size:14px; font-weight:600; padding:10px 18px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
-  .toast.show { opacity:1; transform:translate(-50%,0); }
   footer { text-align:center; color:var(--ink2); font-size:14px; padding:40px 24px 96px; }
-  @media (max-width:900px) { .band { background-image:linear-gradient(rgba(8,9,12,.82), rgba(8,9,12,.82)), url("https://picsum.photos/id/180/1000/1600"); } .hero, .play, .tools { grid-template-columns:1fr; } .links { display:none; } }
-  @media (max-width:560px) { .pair, form.fields, .gallery { grid-template-columns:1fr; } .top .btn.solid span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } section { padding-top:64px; } }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:0; margin:0; list-style:none; }
+  .step { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px; }
+  .step b { display:block; font:700 13px ui-monospace,"SF Mono",Menlo,monospace; color:var(--accent); margin-bottom:12px; }
+  .step p, .install li { margin:0; color:var(--ink2); }
+  .install { background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:32px; }
+  .install ol { padding-left:22px; margin:0 0 24px; }
+  .install li { margin-bottom:6px; }
+  @media (max-width:900px) { .band { background-image:linear-gradient(rgba(8,9,12,.82), rgba(8,9,12,.82)), url("https://picsum.photos/id/180/1000/1600"); } .hero, .steps { grid-template-columns:1fr; } .links { display:none; } }
+  @media (max-width:560px) { .pair { grid-template-columns:1fr; } .top .btn.solid span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } section { padding-top:64px; } }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="26" fill="#f6b26b"/><rect x="21" y="21" width="78" height="78" rx="18" fill="#ffe599"/><rect x="34" y="34" width="52" height="52" rx="12" fill="#93c47d"/><rect x="47" y="47" width="26" height="26" rx="6" fill="#4361ee"/></symbol>
 </svg>
-
 <nav class="top" aria-label="Main"><div class="wrap">
   <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg>CSSpect</a>
-  <div class="links"><a href="#tools">Tools</a><a href="#playground">Playground</a><a href="#faq">Questions</a></div>
+  <div class="links"><a href="#steps">How to try it</a><a href="#download">Download</a><a href="#faq">Questions</a></div>
   <button type="button" class="btn icon-btn" id="theme" aria-label="Switch light or dark theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg></button>
   <button type="button" class="btn solid js-power" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.5 6.5a8 8 0 1 0 11 0"/></svg><span class="js-power-label">Turn CSSpect on</span></button>
 </div></nav>
@@ -155,10 +117,10 @@
     <div>
       <div class="kicker"><b>Live demo</b> / nothing to install</div>
       <h1>The build never quite matches the design.</h1>
-      <p class="lead">Find the drift by eye first. Then turn CSSpect on and measure it on this very page.</p>
+      <p class="lead">CSSpect shows you what changed, right on the page. Spot the differences, then turn it on and check.</p>
       <div class="actions">
         <button type="button" class="btn solid js-power" aria-pressed="false"><span class="js-power-label">Turn CSSpect on</span></button>
-        <a class="btn" href="#tools">See what it does</a>
+        <a class="btn" href="#download">Download free</a>
       </div>
       <p class="note">With CSSpect on, press <kbd>U</kbd> to use the page normally and <kbd>I</kbd> to inspect again.</p>
     </div>
@@ -195,96 +157,44 @@
   </div>
 
   <div class="wrap">
-  <section id="tools">
-    <div class="kicker"><b>01</b> / Try each tool</div>
-    <h2>Six checks, no code.</h2>
-    <p class="lead">Each one takes under a minute. Tick them off as you go.</p>
-    <div class="meter"><span id="done" role="status">0 of 6 done</span><progress id="progress" max="6" value="0" aria-label="Tools tried"></progress></div>
-    <div class="tools">
-      <article class="tool"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><h3>Inspect</h3><p>Hover the big headline. Read its size, weight and colour.</p><label><input type="checkbox">Done</label></article>
-      <article class="tool"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></span><h3>Edit</h3><p>Fix the grey text in the build card, then undo with <kbd>⌘Z</kbd> or <kbd>Ctrl Z</kbd>.</p><label><input type="checkbox">Done</label></article>
-      <article class="tool"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M20 5v14M7 12h10M10 9l-3 3 3 3M14 9l3 3-3 3"/></svg></span><h3>Measure</h3><p>Check the space above each button in the two cards.</p><label><input type="checkbox">Done</label></article>
-      <article class="tool"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><h3>Capture</h3><p>Screenshot the game, draw an arrow, copy it into a ticket.</p><label><input type="checkbox">Done</label></article>
-      <article class="tool"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v11H3zM17 9h4v11h-4zM7 20h4"/></svg></span><h3>Responsive</h3><p>Open responsive mode and see this page at phone width.</p><label><input type="checkbox">Done</label></article>
-      <article class="tool"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><h3>Page overview</h3><p>Count the colours and type sizes used on this page.</p><label><input type="checkbox">Done</label></article>
-    </div>
+  <section id="steps">
+    <h2>Try it in 3 steps.</h2>
+    <p class="lead">Turn CSSpect on with the blue button, then:</p>
+    <ol class="steps">
+      <li class="step"><b>1 · CLICK</b><h3>Click anything</h3><p>Click the grey text in the game card. You see its colour, size and spacing.</p></li>
+      <li class="step"><b>2 · CHANGE</b><h3>Fix it</h3><p>Pick a darker colour and watch the page update. Undo with <kbd>⌘Z</kbd> or <kbd>Ctrl Z</kbd>.</p></li>
+      <li class="step"><b>3 · SHARE</b><h3>Take a screenshot</h3><p>Press the camera, draw an arrow and copy it into your ticket or chat.</p></li>
+    </ol>
   </section>
 
-  <section id="playground">
-    <div class="kicker"><b>02</b> / Playground</div>
-    <h2>Break something.</h2>
-    <p class="lead">Menus, tooltips, forms and photos to practise on. Nothing is sent anywhere.</p>
-    <div class="play">
-      <div class="panel">
-        <h3>Live pricing</h3>
-        <div class="seg" role="group" aria-label="Billing period">
-          <button type="button" data-bill="$15" aria-pressed="true">Monthly</button>
-          <button type="button" data-bill="$12" aria-pressed="false">Yearly</button>
-        </div>
-        <p class="price"><span id="price">$15</span><small> per seat, made up</small></p>
-      </div>
-      <div class="panel">
-        <h3>Things that disappear</h3>
-        <p class="note" style="margin-bottom:18px">Good practice for catching a moment before it closes.</p>
-        <div class="menu-wrap">
-          <button type="button" class="btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Actions <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="menu" id="menu" hidden>
-            <button type="button" data-toast="Duplicated">Duplicate</button>
-            <button type="button" data-toast="Renamed">Rename</button>
-            <button type="button" data-toast="Archived">Archive</button>
-          </div>
-        </div>
-        Hover <span class="tooltip" tabindex="0">this term<span role="tooltip">Try to inspect me before I vanish.</span></span>
-      </div>
-      <div class="panel wide">
-        <h3>Gallery</h3>
-        <div class="gallery">
-          <button type="button" aria-label="Enlarge the river photo"><img src="https://picsum.photos/id/1015/900/600" width="900" height="600" alt="River between mountains"></button>
-          <button type="button" aria-label="Enlarge the pug photo"><img src="https://picsum.photos/id/1025/900/600" width="900" height="600" alt="Pug wrapped in a blanket"></button>
-          <button type="button" aria-label="Enlarge the strawberry photo"><img src="https://picsum.photos/id/1080/900/600" width="900" height="600" alt="Fresh strawberries"></button>
-        </div>
-      </div>
-      <div class="panel wide">
-        <h3>Sign-up form</h3>
-        <form class="fields" id="signup">
-          <label class="field">Full name<input name="fullname" required autocomplete="off" placeholder="Alex Rivera"><span class="err">Enter your name.</span></label>
-          <label class="field">Work email<input type="email" name="email" required autocomplete="off" placeholder="alex@example.com"><span class="err">Enter an email like alex@example.com.</span></label>
-          <label class="field">Role<select name="role"><option>Designer</option><option>Product manager</option><option>Tester</option><option>Developer</option></select></label>
-          <label class="field">Team size<input type="number" name="seats" min="1" max="500" value="5"></label>
-          <div class="wide"><button class="btn solid">Create account</button></div>
-        </form>
-      </div>
+  <section id="download">
+    <div class="install">
+      <h2>Use it on any website.</h2>
+      <p class="lead">Free, no account. Works in Chrome, Edge, Brave and Arc. The Chrome Web Store listing is coming soon, so for now you add it by hand:</p>
+      <ol>
+        <li>Download the file and unzip it. Keep the folder.</li>
+        <li>Type <kbd>chrome://extensions</kbd> in the address bar.</li>
+        <li>Turn on <strong>Developer mode</strong> (top right).</li>
+        <li>Click <strong>Load unpacked</strong> and choose the <strong>CSSpect-extension</strong> folder.</li>
+      </ol>
+      <a class="btn solid" href="https://github.com/csspect/csspect.github.io/releases/latest/download/CSSpect-extension.zip">Download CSSpect (.zip)</a>
     </div>
   </section>
 
   <section id="faq">
-    <div class="kicker"><b>03</b> / Questions</div>
-    <h2>Before you ask.</h2>
-    <details><summary>Does anything leave my browser?</summary><p>No. CSSpect needs no account and your edits stay in your browser until you export them.</p></details>
+    <h2>Questions.</h2>
+    <details><summary>Does anything leave my browser?</summary><p>No. CSSpect needs no account, and your edits and screenshots stay on your computer until you share them.</p></details>
     <details><summary>Do I need to know CSS?</summary><p>No. Click an element and you get controls with plain labels.</p></details>
-    <details><summary>Is this demo the same as the extension?</summary><p>It runs the same tool inside one page. The extension works on any site, and its screenshots are sharper.</p></details>
+    <details><summary>Is this page the same as the extension?</summary><p>It runs the same tool inside one page. The extension works on any website and takes sharper screenshots.</p></details>
   </section>
-
-  <div class="final">
-    <h2>Start checking.</h2>
-    <p>Free, no account. Coming soon to the Chrome Web Store.</p>
-    <div class="actions">
-      <a class="btn solid" href="mailto:csspectstudio@gmail.com?subject=CSSpect%20early%20access">Request early access</a>
-      <a class="btn ghost" href="index.html">Read more</a>
-    </div>
-  </div>
   </div>
 </main>
 
-<dialog id="lightbox"><img alt=""><form method="dialog"><button class="btn">Close</button></form></dialog>
-<div class="toast" id="toast" role="status"></div>
-<footer>CSSpect live demo · <a href="HELP.html">User guide</a> · <a href="PRIVACY-POLICY.html">Privacy</a></footer>
+<footer>CSSpect live demo · <a href="index.html">About CSSpect</a> · <a href="HELP.html">User guide</a> · <a href="PRIVACY-POLICY.html">Privacy</a></footer>
 
 <script>
 (function () {
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-  let timer;
-  const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(timer); timer = setTimeout(() => t.classList.remove("show"), 1800); };
   const root = document.documentElement;
   if (matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark";
   $("#theme").onclick = () => (root.dataset.theme = root.dataset.theme === "dark" ? "" : "dark");
@@ -302,16 +212,6 @@
   spots.forEach((b) => (b.onclick = () => find(b)));
   $("#reveal").onclick = () => spots.forEach(find);
 
-  $$(".tool input").forEach((c) => (c.onchange = () => { const n = $$(".tool input:checked").length; $("#progress").value = n; $("#done").textContent = n + " of 6 done"; if (n === 6) toast("All six done. Nice work!"); }));
-  $$("[data-bill]").forEach((b) => (b.onclick = () => { $$("[data-bill]").forEach((x) => x.setAttribute("aria-pressed", x === b)); $("#price").textContent = b.dataset.bill; }));
-  const menu = $("#menu"), menuBtn = $("#menu-btn");
-  const setMenu = (open) => { menu.hidden = !open; menuBtn.setAttribute("aria-expanded", open); };
-  menuBtn.onclick = () => setMenu(menu.hidden);
-  $(".menu-wrap").addEventListener("mouseleave", () => setMenu(false));
-  $(".menu-wrap").addEventListener("keydown", (e) => { if (e.key === "Escape") { setMenu(false); menuBtn.focus(); } });
-  $$("[data-toast]").forEach((b) => (b.onclick = () => { setMenu(false); toast(b.dataset.toast); }));
-  $$(".gallery button").forEach((b) => (b.onclick = () => { const i = b.querySelector("img"), big = $("#lightbox img"); big.src = i.src; big.alt = i.alt; $("#lightbox").showModal(); }));
-  $("#signup").onsubmit = (e) => { e.preventDefault(); toast("Account created (not really)"); e.target.reset(); };
 })();
 </script>
 
