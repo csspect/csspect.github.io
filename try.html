@@ -96,6 +96,8 @@
   .install { background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:32px; }
   .install ol { padding-left:22px; margin:0 0 24px; }
   .install li { margin-bottom:6px; }
+  /* Make room for CSSpect's toolbar and editor so they don't cover the page. */
+  @media (min-width:1100px) { html.cs-on body { padding:0 315px 0 70px; } html.cs-on .links { display:none; } html.cs-on h1 { font-size:52px; } }
   @media (max-width:900px) { .band { background-image:linear-gradient(rgba(8,9,12,.82), rgba(8,9,12,.82)), url("https://picsum.photos/id/180/1000/1600"); } .hero, .steps { grid-template-columns:1fr; } .links { display:none; } }
   @media (max-width:560px) { .pair { grid-template-columns:1fr; } .top .btn.solid span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } section { padding-top:64px; } }
 </style>
@@ -117,7 +119,7 @@
     <div>
       <div class="kicker"><b>Live demo</b> / nothing to install</div>
       <h1>The build never quite matches the design.</h1>
-      <p class="lead">CSSpect shows you what changed, right on the page. Spot the differences, then turn it on and check.</p>
+      <p class="lead">CSSpect shows you what changed, right on the page. It is on now: spot the differences, then click the build to check.</p>
       <div class="actions">
         <button type="button" class="btn solid js-power" aria-pressed="false"><span class="js-power-label">Turn CSSpect on</span></button>
         <a class="btn" href="#download">Download free</a>
@@ -159,7 +161,7 @@
   <div class="wrap">
   <section id="steps">
     <h2>Try it in 3 steps.</h2>
-    <p class="lead">Turn CSSpect on with the blue button, then:</p>
+    <p class="lead">CSSpect is already on. Close the welcome screen, then:</p>
     <ol class="steps">
       <li class="step"><b>1 · CLICK</b><h3>Click anything</h3><p>Click the grey text in the game card. You see its colour, size and spacing.</p></li>
       <li class="step"><b>2 · CHANGE</b><h3>Fix it</h3><p>Pick a darker colour and watch the page update. Undo with <kbd>⌘Z</kbd> or <kbd>Ctrl Z</kbd>.</p></li>
@@ -7000,15 +7002,18 @@
 
 </script>
 <script>
-/* Demo page only: start with the tool off, so visitors see the page first and choose when to turn it on. */
+/* Demo page only: start with the tool on and the welcome screen showing, on every visit. */
 (function () {
   const api = window.__csspect, host = document.getElementById("csspect-host");
   if (!api || !host || window.name === "cs-preview") return; // inside the responsive preview the tool must stay on
-  api.disable();
-  const sync = () => document.querySelectorAll(".js-power").forEach((b) => {
+  host.shadowRoot.querySelector('[data-role="show-welcome"]').click(); // the tool itself shows it only on a first visit
+  const sync = () => {
+   document.documentElement.classList.toggle("cs-on", api.active);
+   document.querySelectorAll(".js-power").forEach((b) => {
     b.setAttribute("aria-pressed", api.active);
     b.querySelector(".js-power-label").textContent = api.active ? "Turn CSSpect off" : "Turn CSSpect on";
-  });
+   });
+  };
   // Window capture runs before the tool's own click handling, so this button still works while inspecting.
   window.addEventListener("click", (e) => {
     if (!e.target.closest || !e.target.closest(".js-power")) return;
