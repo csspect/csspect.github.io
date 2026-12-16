@@ -1,0 +1,33 @@
+# CSSpect
+
+> Free browser extension for design QA: inspect, measure and edit any live web page without code. No account; everything runs in your browser. Works in Chrome, Edge, Brave and Arc.
+
+## Pages
+- [About CSSpect](https://csspect.github.io/): what it does, features and common questions
+- [Try it online](https://csspect.github.io/try.html): the tool running on a practice page, nothing to install
+- [User guide](https://csspect.github.io/HELP.html): how to use every tool
+- [Privacy policy](https://csspect.github.io/PRIVACY-POLICY.html): no data is collected
+- [Download the extension](https://github.com/csspect/csspect.github.io/releases/latest/download/CSSpect-extension.zip): zip file, load unpacked in chrome://extensions
+
+## Common questions
+
+### What is CSSpect?
+CSSpect is a free browser extension for design QA. Designers, product managers and testers use it to inspect, measure and edit a live web page, check colour contrast, preview screen sizes and capture annotated screenshots, without writing code.
+
+### Is CSSpect free?
+Yes. CSSpect is free and needs no account or sign-up.
+
+### How do I install CSSpect?
+Download the zip file and unzip it. Open chrome://extensions, turn on Developer mode, click Load unpacked and choose the CSSpect-extension folder. A Chrome Web Store listing is coming soon.
+
+### Which browsers does CSSpect work in?
+CSSpect works in Chromium browsers: Chrome, Edge, Brave and Arc.
+
+### Do I need to know CSS to use it?
+No. Click any element and you get controls with plain labels. If a developer wants the code, you can export the exact CSS change.
+
+### Does CSSpect send my pages anywhere?
+No. CSSpect runs in your browser. It has no account, no analytics and no servers, so your pages, edits and screenshots stay on your computer.
+
+### How is CSSpect different from Chrome DevTools?
+DevTools is built for developers and works through code panels. CSSpect puts the same page facts behind visual controls, and adds design overlay, annotation and a QA report for people checking a build against a design.
