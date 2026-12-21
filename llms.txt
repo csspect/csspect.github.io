@@ -33,3 +33,6 @@ No. CSSpect runs in your browser. It has no account, no analytics and no servers
 
 ### How is CSSpect different from Chrome DevTools?
 DevTools is built for developers and works through code panels. CSSpect puts the same page facts behind visual controls, and adds design overlay, annotation and a QA report for people checking a build against a design.
+
+### Is there a design QA checklist?
+Yes. The free design QA checklist lists what to check on a live web page: spacing, typography, colour contrast, images, responsive layout, states and content. Each group links to the CSSpect tool that makes the check quick. See https://csspect.github.io/checklist.html
