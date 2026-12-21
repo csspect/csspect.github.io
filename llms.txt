@@ -6,6 +6,7 @@
 - [About CSSpect](https://csspect.github.io/): what it does, features and common questions
 - [Try it online](https://csspect.github.io/try.html): the tool running on a practice page, nothing to install
 - [User guide](https://csspect.github.io/HELP.html): how to use every tool
+- [Design QA checklist](https://csspect.github.io/checklist.html): what to check on a live page: spacing, type, contrast, images, responsive, states
 - [Install guide](https://csspect.github.io/HELP.html#install): add CSSpect to Chrome from the zip file
 - [Privacy policy](https://csspect.github.io/PRIVACY-POLICY.html): no data is collected
 - [Download the extension](https://github.com/csspect/csspect.github.io/releases/latest/download/CSSpect-extension.zip): zip file, load unpacked in chrome://extensions
